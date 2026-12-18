@@ -1,0 +1,59 @@
+{
+  "accounts": [
+    {
+      "acsId": "xp_261118_320138",
+      "email": "xp_261118_320138@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261121_184355",
+      "email": "xp_261121_184355@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261121_038954",
+      "email": "xp_261121_038954@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261121_712004",
+      "email": "xp_261121_712004@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261121_766614",
+      "email": "xp_261121_766614@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261121_372289",
+      "email": "xp_261121_372289@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261123_738130",
+      "email": "xp_261123_738130@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261202_971358",
+      "email": "xp_261202_971358@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261202_874829",
+      "email": "xp_261202_874829@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261203_314586",
+      "email": "xp_261203_314586@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "xp_261203_475300",
+      "email": "xp_261203_475300@chronoshub-qa.invalid",
+      "used": false
+    }
+  ]
+}

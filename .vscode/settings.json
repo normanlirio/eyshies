@@ -1,0 +1,32 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": false,
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+
+  // Hide git-ignored files/folders (e.g. publisher/output/ audit screenshots,
+  // test-results/, node_modules) from the Explorer so they don't clutter the tree.
+  "explorer.excludeGitIgnore": false,
+
+  // publisher/tools/billing-report-audit.html inlines the minified SheetJS library; VS Code
+  // can't tokenize/parse that ~880 KB single line and reports bogus "')' expected" /
+  // "'}' expected" errors. The file is valid and works in a browser — disable embedded
+  // HTML script/style validation (this repo has no hand-authored HTML that needs it).
+  "html.validate.scripts": false,
+  "html.validate.styles": false,
+  "python.terminal.useEnvFile": true,
+
+  //
+  // ⚠️ If the Test Explorer ever stops showing `publisher/` tests:
+  // run `Test: Toggle Playwright configs` from the Command Palette
+  // (Ctrl+Shift+P) and re-check `publisher/playwright.config.ts`.
+  //
+  // The Playwright extension stores enabled-config state per workspace
+  // in VS Code's internal storage (not here). State can reset when the
+  // workspace metadata changes (rebase, branch switch, extension update,
+  // first open in a fresh window). The toggle command is the manual fix.
+  //
+  // Two configs exist in this monorepo:
+  //   - publisher/playwright.config.ts  (this team's tests)
+  //   - acs/playwright.config.ts        (sibling team's tests)
+  //
+}

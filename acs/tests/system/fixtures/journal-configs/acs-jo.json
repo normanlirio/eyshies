@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "journalId": "acs-jo",
+    "manuscriptTypeCode": null,
+    "workflow": "Original",
+    "version": null,
+    "manuscriptTypeFieldKey": "manuscript_type",
+    "manuscriptTitleFieldKey": null,
+    "configVersion": null
+  },
+  "pages": [
+    {
+      "key": "manuscript_type_page",
+      "title": "Manuscript Type",
+      "order": 0,
+      "fieldsets": [
+        {
+          "key": "manuscript_type",
+          "name": "Manuscript Type",
+          "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/joceah/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+          "order": 0,
+          "fields": [
+            {
+              "type": "DropdownField",
+              "key": "manuscript_type",
+              "display": {
+                "label": "Manuscript Type",
+                "description": "",
+                "placeholder": "Select"
+              },
+              "validation": {
+                "required": "Please select an option"
+              },
+              "data": {
+                "options": [
+                  {
+                    "value": "Additions and Corrections",
+                    "label": "Additions and Corrections"
+                  },
+                  {
+                    "value": "Article",
+                    "label": "Article"
+                  },
+                  {
+                    "value": "Note",
+                    "label": "Note"
+                  },
+                  {
+                    "value": "Editorial",
+                    "label": "Editorial",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Expression of Concern",
+                    "label": "Expression of Concern",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Featured Article",
+                    "label": "Featured Article",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "JOCSynopsis",
+                    "label": "JOCSynopsis",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Perspective",
+                    "label": "Perspective",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Retraction",
+                    "label": "Retraction",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Brief Communication",
+                    "label": "Brief Communication",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Recent Reviews",
+                    "label": "Recent Reviews",
+                    "isHidden": true
+                  }
+                ],
+                "labelBy": "label",
+                "valueBy": "value"
+              },
+              "behavior": null,
+              "config": {
+                "clearable": false,
+                "initialEmptyOption": false,
+                "includeHiddenValues": true,
+                "size": "50%"
+              },
+              "exportKey": null,
+              "answerKey": null,
+              "requestKey": "manuscriptType",
+              "questionnaireSource": null
+            }
+          ],
+          "footer": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+name: "ACS Ingestion Tests"
+
+on:
+  # Run AFTER "ACS Full Submissions Tests" finishes rather than on an independent
+  # cron. Ingestion consumes the manuscript-storage that Full Submissions produces
+  # each run, so it must not start until Full Submissions is done. A fixed 05:00
+  # cron fired at the same time as Full Submissions and raced it. workflow_run
+  # mirrors the "run Full Submissions first" ordering. Fires regardless of Full
+  # Submissions' conclusion so the Slack report is always posted.
+  workflow_run:
+    workflows: ["ACS Full Submissions Tests"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+
+jobs:
+  # Enforce a >=5 min gap after "ACS Full Submissions Tests" finishes before this
+  # suite starts. workflow_run fires ~immediately on completion; the gap lets the
+  # ingestion pipeline finish processing the just-submitted manuscripts before the
+  # ingestion tests assert on them. Skipped on manual dispatch.
+  wait:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ACS_SKIP_INGESTION_TESTS != 'true' }}
+    steps:
+      - name: Wait 5 minutes after Full Submissions
+        if: github.event_name == 'workflow_run'
+        run: sleep 300
+
+  ingestion-tests:
+    needs: wait
+    if: ${{ vars.ACS_SKIP_INGESTION_TESTS != 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Find latest ACS Full Submissions run
+        id: fs-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/acs-full-submissions.yml/runs?per_page=1&status=completed" \
+            --jq '.workflow_runs[0].id')
+          echo "run_id=$run_id" >> $GITHUB_OUTPUT
+
+      # Inherit the account Full Submissions actually RESOLVED. active-accounts.json
+      # (which records any self-heal rotation) is gitignored, so a fresh checkout
+      # never has it — that's exactly why the old job re-decided from the default
+      # ACS ID and could look at a different account than the one that submitted.
+      # Pulling auth-state-fs brings active-accounts.json into place, pinning
+      # account2/account3 to the submitter identity before the health check runs.
+      - name: Download auth-state from ACS Full Submissions run
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state-fs
+          run-id: ${{ steps.fs-run.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: acs/tests/system/fixtures/auth/
+
+      # Per-job health check + fresh session. Because active-accounts.json is now
+      # in place (above), setup-auth verifies the SAME account Full Submissions
+      # used — refreshing its cookies — rather than re-deciding from the default.
+      # It self-heals only if that exact account is down. Runs on manual dispatch
+      # too: it's a plain step, not gated on the cascade trigger.
+      - name: Run auth health check (self-heal)
+        run: npx playwright test --project=setup-auth
+        env:
+          ENV: staging
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          FEATURE_FLAGS: ${{ vars.ACS_FF_AUTHOR_DASHBOARD || 'false' }}
+
+      - name: Download manuscript storage from ACS Full Submissions run
+        uses: actions/download-artifact@v5
+        with:
+          name: manuscript-storage
+          run-id: ${{ steps.fs-run.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: acs/tests/system/fixtures/data/
+
+      - name: Wait for ingestion to process submitted manuscripts
+        run: sleep 30
+
+      - name: Run ingestion tests
+        run: npx playwright test --project=ingestion --reporter=list,blob
+        env:
+          ENV: staging
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          FEATURE_FLAGS: ${{ vars.ACS_FF_AUTHOR_DASHBOARD || 'false' }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-ingestion
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-ingestion
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  notify-slack:
+    needs: [ingestion-tests]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Gather results
+        id: results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ingestion_result="${{ needs.ingestion-tests.result }}"
+          ingestion_url="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          # This workflow usually runs as a workflow_run cascade from "ACS Full
+          # Submissions Tests", so its OWN event is workflow_run even when a person
+          # kicked off that upstream run — checking only github.event_name mislabeled
+          # manual cascades as "Scheduled". So: if this run OR the upstream run was a
+          # manual dispatch, credit that person; otherwise it's a scheduled (cron) run.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            actor="${{ github.actor }}"
+          elif [ "${{ github.event.workflow_run.event }}" = "workflow_dispatch" ]; then
+            actor="${{ github.event.workflow_run.actor.login }}"
+          else
+            actor=""
+          fi
+          if [ -n "$actor" ]; then
+            trigger="Manually triggered by $actor"
+          else
+            trigger="Scheduled"
+          fi
+
+          # Slack posts the aggregated "ACS Full Suite" report, which is only
+          # meaningful when the WHOLE pipeline ran and finished. The single gate
+          # for that — manual or scheduled — is "did every suite workflow finish
+          # within the timeout", enforced after the sibling waits below. (No
+          # manual/scheduled fast-skip: a manually-triggered full suite SHOULD
+          # notify, while a standalone Full Submissions → Ingestion run is caught
+          # by the same gate — its siblings never ran, so "all finished" is false.)
+
+          # Only consider runs created within the last 4 hours
+          cutoff=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || \
+                   date -u -v-4H +%Y-%m-%dT%H:%M:%SZ)
+
+          # The suite workflows this report aggregates. Slack fires only when ALL
+          # of them reach "completed" within the bounded wait below.
+          # The suite workflows this report aggregates. Slack fires only when ALL
+          # of them reach "completed" within the bounded wait below.
+          #
+          # Keep this list in step with what is actually ENABLED in GitHub: a
+          # workflow that is disabled never creates a run, so it is recorded as
+          # "missing" and the all-or-nothing gate below SUPPRESSES the Slack
+          # report entirely while the job still reports success — a fully green
+          # morning then looks to the team like CI never ran (2026-10-19).
+          SUITE_WORKFLOWS="acs.yml acs-full-submissions.yml acs-workflows.yml acs-regression.yml acs-auth.yml"
+          STATUS_DIR=$(mktemp -d)
+
+          # Wait until a workflow's run reaches "completed", recording the outcome
+          # so the caller can gate on it. GitHub delays scheduled runs (5 AM UTC is
+          # peak), so a sibling may not exist yet on first look — wait a bounded
+          # window (APPEAR_LIMIT minutes) for it to appear, THEN for it to complete.
+          # Records "completed" on success, or "missing"/"timeout" if it gave up.
+          wait_for_workflow() {
+            local workflow="$1"
+            local attempt=0
+            local appear_attempt=0
+            local APPEAR_LIMIT=15
+            # How long to wait for a sibling to COMPLETE, in minutes.
+            #
+            # This job starts when ACS Full Submissions finishes (~05:30), but
+            # acs-workflows.yml cannot start until ACS Tests finishes and then
+            # runs ~85 min of its own (~40 of that is its two deliberate
+            # sleep 1200 settle waits). So the reporter is always racing a
+            # sibling that finishes much later, and the old 60 was simply too
+            # small whenever ACS Tests ran long:
+            #
+            #   2026-11-10  needed 98m (budget died 06:39, workflows ended 07:05)
+            #   2026-11-11  needed 73m (budget died 06:30, workflows ended 06:43)
+            #
+            # Both nights every suite ran and passed, and the report was still
+            # suppressed by the all-or-nothing gate below — which reads from the
+            # outside as "CI did not run at all". 150 covers the worst measured
+            # case with headroom; well under GitHub's 6h job limit.
+            local COMPLETE_LIMIT=150
+            echo "Waiting for $workflow (runs since $cutoff)..."
+            while true; do
+              status=$(gh api "repos/${{ github.repository }}/actions/workflows/${workflow}/runs?per_page=10" \
+                --jq "[.workflow_runs[] | select(.created_at >= \"$cutoff\")] | first | .status // \"not_started\"")
+              if [ "$status" = "completed" ]; then
+                echo "$workflow done."
+                echo "completed" > "$STATUS_DIR/$workflow"
+                return
+              fi
+              if [ "$status" = "not_started" ]; then
+                appear_attempt=$((appear_attempt + 1))
+                if [ "$appear_attempt" -ge "$APPEAR_LIMIT" ]; then
+                  echo "WARNING: no run for $workflow after ${APPEAR_LIMIT}m — assuming not triggered."
+                  echo "missing" > "$STATUS_DIR/$workflow"
+                  return
+                fi
+                echo "  $workflow: run not created yet (appear $appear_attempt/$APPEAR_LIMIT) — retrying in 60s..."
+                sleep 60
+                continue
+              fi
+              attempt=$((attempt + 1))
+              if [ "$attempt" -ge "$COMPLETE_LIMIT" ]; then
+                echo "WARNING: timed out waiting for $workflow after ${COMPLETE_LIMIT}m."
+                echo "timeout" > "$STATUS_DIR/$workflow"
+                return
+              fi
+              echo "  $workflow: $status (attempt $attempt/$COMPLETE_LIMIT) — retrying in 60s..."
+              sleep 60
+            done
+          }
+
+          for wf in $SUITE_WORKFLOWS; do wait_for_workflow "$wf" & done
+          wait
+
+          # Gate: notify ONLY if every suite workflow finished within the timeout.
+          # A missing/timed-out sibling means the pipeline didn't complete as a
+          # whole, so an aggregate report would be misleading — skip Slack.
+          all_finished="true"
+          for wf in $SUITE_WORKFLOWS; do
+            st=$(cat "$STATUS_DIR/$wf" 2>/dev/null || echo "missing")
+            if [ "$st" != "completed" ]; then
+              echo "  $wf did not finish within timeout (state: $st)"
+              all_finished="false"
+            fi
+          done
+          if [ "$all_finished" != "true" ]; then
+            echo "notify=false" >> $GITHUB_OUTPUT
+            # Annotate, don't just echo. This job exits GREEN when it suppresses
+            # the report, so the only outward sign is the absence of a Slack
+            # message — which the team twice read as "CI did not run" (2026-11-10
+            # and 2026-11-11) rather than "the reporter gave up waiting". An
+            # annotation puts the reason on the run summary where it is visible
+            # without opening the log.
+            echo "::warning title=Slack report suppressed::A suite workflow did not finish within the wait window, so no aggregate report was posted. The suites themselves may well have passed — check their individual runs."
+            echo "Not all suite workflows finished within timeout — skipping Slack notification."
+            exit 0
+          fi
+          echo "notify=true" >> $GITHUB_OUTPUT
+
+          # Gather conclusions from each workflow's most recent run within the cutoff
+          get_recent_run() {
+            gh api "repos/${{ github.repository }}/actions/workflows/$1/runs?per_page=10" \
+              --jq "[.workflow_runs[] | select(.created_at >= \"$cutoff\")] | first // {}"
+          }
+
+          acs_run=$(get_recent_run "acs.yml")
+          acs_conclusion=$(echo "$acs_run" | jq -r '.conclusion // "skipped"')
+          acs_url=$(echo "$acs_run" | jq -r '.html_url // ""')
+          acs_run_id=$(echo "$acs_run" | jq -r '.id // ""')
+          branch=$(echo "$acs_run" | jq -r '.head_branch // "unknown"')
+
+          fs_run=$(get_recent_run "acs-full-submissions.yml")
+          fs_conclusion=$(echo "$fs_run" | jq -r '.conclusion // "skipped"')
+          fs_run_id=$(echo "$fs_run" | jq -r '.id // ""')
+          fs_url=$(echo "$fs_run" | jq -r '.html_url // ""')
+
+          wf_run=$(get_recent_run "acs-workflows.yml")
+          wf_conclusion=$(echo "$wf_run" | jq -r '.conclusion // "skipped"')
+          wf_run_id=$(echo "$wf_run" | jq -r '.id // ""')
+          wf_url=$(echo "$wf_run" | jq -r '.html_url // ""')
+
+          reg_run=$(get_recent_run "acs-regression.yml")
+          reg_run_id=$(echo "$reg_run" | jq -r '.id // ""')
+
+          # Login/logout live in their own workflow now (they depend on nothing
+          # else and can be dispatched alone), so read them from that run rather
+          # than from the ACS Tests run where they used to be tail-end jobs.
+          auth_run=$(get_recent_run "acs-auth.yml")
+          auth_run_id=$(echo "$auth_run" | jq -r '.id // ""')
+
+          get_job_result() {
+            local run_id="$1"
+            local name="$2"
+            local result
+            # No run in the window → nothing to check, treat as skipped.
+            [ -z "$run_id" ] && echo "skipped" && return
+            result=$(gh api "repos/${{ github.repository }}/actions/runs/${run_id}/jobs" \
+              --paginate --jq ".jobs[] | select(.name == \"$name\") | .conclusion" | head -1)
+            # jq -r prints the literal "null" for an in-progress job (conclusion not set yet);
+            # treat that (and an empty result) as skipped so it can't flip overall to failure.
+            if [ -z "$result" ] || [ "$result" = "null" ]; then
+              result="skipped"
+            fi
+            echo "$result"
+          }
+
+          # Break the single "Workflows" line into two granular results the team
+          # can read at a glance. Each groups a decision step with its dashboard verify:
+          #   Unsubmissions     = unsubmit step   + workflow-unsubmit-dashboard job
+          #   Reject & Resubmit = reject step     + workflow-reject-dashboard job
+          #   Revisions         = revision step   + workflow-revision-dashboard job
+          #                       + workflow-revision-submissions job
+          #                       + workflow-revision-ingestion job
+          #   Resubmissions     = workflow-resubmissions job
+          #                       + workflow-resubmission-ingestion job
+          #   Transfers         = workflow-transfer job
+          #                       + workflow-transfer-accept job
+          #                       + workflow-transfer-ingestion job
+          # Each line pairs the Scholar1 decision with the author-side verify that
+          # it landed in the right dashboard column; Revisions also folds in the
+          # rest of its own chain (resubmit the revision, then verify it came back
+          # through ingestion), which no other line reports on. The reject path's
+          # follow-on jobs (resubmissions / resubmission-ingestion) are still left
+          # out of the Reject & Resubmit line — they'd double-report the same
+          # decision — and instead report on their own "Resubmissions" line.
+          #
+          # unsubmit + reject + revision are now STEPS inside the collapsed
+          # workflow-spine job, not standalone jobs — so their per-job conclusions
+          # no longer exist. Read their step outcomes from the spine-outcomes
+          # artifact the spine uploads; fall back to "skipped" if it's missing
+          # (spine never ran / old run).
+          spine_dir=$(mktemp -d)
+          # --repo is REQUIRED: notify-slack has no actions/checkout, and
+          # `gh run download` resolves a "base repo" from git (unlike `gh api`,
+          # which takes the repo in its path). Without it the command fails with
+          # "failed to determine base repo", 2>/dev/null swallows it, and the
+          # else-branch below reports unsubmit/reject/revision as skipped on
+          # EVERY run — see resolve-flags in acs-workflows.yml, which already
+          # passes --repo for exactly this reason.
+          if gh run download "$wf_run_id" --repo "${{ github.repository }}" \
+               -n spine-outcomes --dir "$spine_dir" 2>/dev/null; then
+            unsubmit_result=$(jq -r '.unsubmit // "skipped"' "$spine_dir/spine-outcomes.json")
+            reject_result=$(jq -r '.reject // "skipped"' "$spine_dir/spine-outcomes.json")
+            revision_result=$(jq -r '.revision // "skipped"' "$spine_dir/spine-outcomes.json")
+          else
+            echo "  spine-outcomes artifact not found — treating unsubmit/reject/revision as skipped"
+            unsubmit_result="skipped"
+            reject_result="skipped"
+            revision_result="skipped"
+          fi
+          unsubmit_dashboard_result=$(get_job_result "$wf_run_id" "workflow-unsubmit-dashboard")
+          reject_dashboard_result=$(get_job_result "$wf_run_id" "workflow-reject-dashboard")
+          revision_dashboard_result=$(get_job_result "$wf_run_id" "workflow-revision-dashboard")
+          # Transfer pairs the Scholar1 decision with the AUTHOR-side accept, which
+          # is its verify: it checks the card flipped to "Transfer Offer Accepted"
+          # and starts the draft the acceptance left behind.
+          transfer_result=$(get_job_result "$wf_run_id" "workflow-transfer")
+          transfer_accept_result=$(get_job_result "$wf_run_id" "workflow-transfer-accept")
+          transfer_ingestion_result=$(get_job_result "$wf_run_id" "workflow-transfer-ingestion")
+          resubmissions_result_job=$(get_job_result "$wf_run_id" "workflow-resubmissions")
+          resubmission_ingestion_result=$(get_job_result "$wf_run_id" "workflow-resubmission-ingestion")
+          revision_submissions_result=$(get_job_result "$wf_run_id" "workflow-revision-submissions")
+          revision_ingestion_result=$(get_job_result "$wf_run_id" "workflow-revision-ingestion")
+          # Mocking runs under ACS Tests (acs.yml), NOT Full Submissions — read it
+          # from the ACS Tests run. It used to live in Full Submissions; reading it
+          # from there now always returns "skipped" (no such job) and mislabels a
+          # passing Mocking suite.
+          mocking_result=$(get_job_result "$acs_run_id" "mocking")
+          # Login and logout are the two jobs of the ACS Auth Tests run (login
+          # runs after logout so their shared-account sign-ins can't overlap).
+          # They're the same story for a reader — "can people get in and out" —
+          # so they roll up into one Slack line, like the workflow pairs do.
+          login_result=$(get_job_result "$auth_run_id" "login")
+          logout_result=$(get_job_result "$auth_run_id" "logout")
+          full_sub_result=$(get_job_result "$fs_run_id" "full-submissions")
+          regression_result=$(get_job_result "$reg_run_id" "regression")
+
+          is_ok() { [ "$1" = "success" ] || [ "$1" = "skipped" ]; }
+
+          # Roll a setup job + its verifies into one line: any failure wins,
+          # all skipped stays skipped, otherwise it passed. Takes any number of results.
+          combine_pair() {
+            local all_skipped="true" r
+            for r in "$@"; do
+              is_ok "$r" || { echo "failure"; return; }
+              [ "$r" = "skipped" ] || all_skipped="false"
+            done
+            [ "$all_skipped" = "true" ] && echo "skipped" || echo "success"
+          }
+
+          unsubmissions_result=$(combine_pair "$unsubmit_result" "$unsubmit_dashboard_result")
+          # Resubmissions reports the reject path's FOLLOW-ON chain: resubmit the
+          # rejected manuscript, then verify it came back through ingestion. This
+          # is distinct from "Reject & Resubmit", which reports the Scholar1
+          # reject decision plus its dashboard verify — the two lines cover
+          # different jobs, so neither double-reports the other's decision.
+          resubmissions_result=$(combine_pair "$resubmissions_result_job" "$resubmission_ingestion_result")
+          reject_resubmit_result=$(combine_pair "$reject_result" "$reject_dashboard_result")
+          revisions_result=$(combine_pair "$revision_result" "$revision_dashboard_result" \
+                                          "$revision_submissions_result" "$revision_ingestion_result")
+          # Includes the ingestion verify, the same way Revisions reports its own:
+          # the accept step SUBMITS the transferred manuscript, so the line is only
+          # honest if it also covers whether that submission was ingested.
+          transfers_result=$(combine_pair "$transfer_result" "$transfer_accept_result" \
+                                          "$transfer_ingestion_result")
+          login_logout_result=$(combine_pair "$login_result" "$logout_result")
+
+          # --- Account self-heal rotations -------------------------------------
+          # The setup-auth self-heal (AccountSelfHeal.ts) writes rotation-<acct>.json
+          # into its auth-state artifact ONLY when a broken account was swapped for
+          # a fresh pool ACS ID. Pull those from each pipeline run and report them.
+          # The deterministic re-heal makes the same swap appear across several
+          # workflows, so sort -u collapses duplicates to one line per rotation.
+          # Always returns 0 (a missing artifact / no rotation is normal) so it
+          # can't trip the step's `set -e`.
+          collect_rotations() {
+            local run_id="$1" artifact="$2" dir
+            [ -z "$run_id" ] && return 0
+            dir="rot-${run_id}-${artifact}"
+            gh run download "$run_id" --repo "${{ github.repository }}" \
+              -n "$artifact" --dir "$dir" 2>/dev/null || return 0
+            for f in "$dir"/rotation-*.json; do
+              [ -e "$f" ] || continue
+              echo "$(jq -r '.accountName // "?"' "$f"): $(jq -r '.from // "?"' "$f") → $(jq -r '.to // "?"' "$f")"
+            done
+            return 0
+          }
+
+          rotations=$(
+            collect_rotations "$acs_run_id" "auth-state"
+            collect_rotations "$fs_run_id" "auth-state-fs"
+            collect_rotations "$wf_run_id" "auth-state"
+            collect_rotations "$reg_run_id" "regression-auth-state"
+          )
+          # Dedupe and flatten to a single line (raw newlines would break the JSON
+          # payload). `|| true` keeps the empty/no-rotation case from failing set -e.
+          rotations=$(printf '%s\n' "$rotations" | grep -v '^$' | sort -u | paste -sd '~' - | sed 's/~/ | /g' || true)
+          echo "Rotations detected: ${rotations:-none}"
+
+          if is_ok "$acs_conclusion" && \
+             is_ok "$fs_conclusion" && \
+             is_ok "$wf_conclusion" && \
+             is_ok "$ingestion_result" && \
+             is_ok "$regression_result"; then
+            overall="success"
+          else
+            overall="failure"
+          fi
+
+          echo "acs_conclusion=$acs_conclusion"       >> $GITHUB_OUTPUT
+          echo "ingestion_result=$ingestion_result"   >> $GITHUB_OUTPUT
+          echo "overall=$overall"                     >> $GITHUB_OUTPUT
+          echo "acs_url=$acs_url"                     >> $GITHUB_OUTPUT
+          echo "fs_url=$fs_url"                       >> $GITHUB_OUTPUT
+          echo "wf_url=$wf_url"                       >> $GITHUB_OUTPUT
+          echo "ingestion_url=$ingestion_url"         >> $GITHUB_OUTPUT
+          echo "branch=$branch"                       >> $GITHUB_OUTPUT
+          echo "trigger=$trigger"                     >> $GITHUB_OUTPUT
+          echo "wf_conclusion=$wf_conclusion"           >> $GITHUB_OUTPUT
+          echo "resubmissions_result=$resubmissions_result" >> $GITHUB_OUTPUT
+          echo "unsubmissions_result=$unsubmissions_result"     >> $GITHUB_OUTPUT
+          echo "reject_resubmit_result=$reject_resubmit_result" >> $GITHUB_OUTPUT
+          echo "revisions_result=$revisions_result"     >> $GITHUB_OUTPUT
+          echo "transfers_result=$transfers_result"     >> $GITHUB_OUTPUT
+          echo "mocking_result=$mocking_result"       >> $GITHUB_OUTPUT
+          echo "login_logout_result=$login_logout_result" >> $GITHUB_OUTPUT
+          echo "full_sub_result=$full_sub_result"     >> $GITHUB_OUTPUT
+          echo "regression_result=$regression_result" >> $GITHUB_OUTPUT
+          echo "rotations=$rotations"                 >> $GITHUB_OUTPUT
+
+      - name: Notify Slack
+        if: steps.results.outputs.notify == 'true'
+        uses: slackapi/slack-github-action@v3.0.0
+        with:
+          webhook: ${{ secrets.ACS_SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "text": "${{ steps.results.outputs.overall == 'success' && '✅ All tests passed' || '❌ Some tests failed' }}: *ACS Full Suite* on `${{ steps.results.outputs.branch }}`${{ steps.results.outputs.rotations != '' && format('\n⚠️ Account rotated (broken → new): {0}', steps.results.outputs.rotations) || '' }}",
+              "attachments": [
+                {
+                  "color": "${{ steps.results.outputs.overall == 'success' && 'good' || 'danger' }}",
+                  "fields": [
+                    { "title": "Branch",           "value": "${{ steps.results.outputs.branch }}",                                                                                                                                                                                                  "short": true },
+                    { "title": "Triggered by",     "value": "${{ steps.results.outputs.trigger }}",                                                                                                                                                                                                 "short": true },
+                    { "title": "ACS Tests",        "value": "${{ steps.results.outputs.acs_conclusion == 'success' && '✅ Passed' || steps.results.outputs.acs_conclusion == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",          "short": true },
+                    { "title": "Login & Logout",   "value": "${{ steps.results.outputs.login_logout_result == 'success' && '✅ Passed' || steps.results.outputs.login_logout_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",  "short": true },
+                    { "title": "Unsubmissions",    "value": "${{ steps.results.outputs.unsubmissions_result == 'success' && '✅ Passed' || steps.results.outputs.unsubmissions_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Reject & Resubmit","value": "${{ steps.results.outputs.reject_resubmit_result == 'success' && '✅ Passed' || steps.results.outputs.reject_resubmit_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Resubmissions",   "value": "${{ steps.results.outputs.resubmissions_result == 'success' && '✅ Passed' || steps.results.outputs.resubmissions_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Revisions",       "value": "${{ steps.results.outputs.revisions_result == 'success' && '✅ Passed' || steps.results.outputs.revisions_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Transfers",       "value": "${{ steps.results.outputs.transfers_result == 'success' && '✅ Passed' || steps.results.outputs.transfers_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Full Submissions", "value": "${{ steps.results.outputs.full_sub_result == 'success' && '✅ Passed' || steps.results.outputs.full_sub_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",        "short": true },
+                    { "title": "Mock Tests",       "value": "${{ steps.results.outputs.mocking_result == 'success' && '✅ Passed' || steps.results.outputs.mocking_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",          "short": true },
+                    { "title": "Ingestion Tests",  "value": "${{ steps.results.outputs.ingestion_result == 'success' && '✅ Passed' || steps.results.outputs.ingestion_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",      "short": true },
+                    { "title": "Regression",       "value": "${{ steps.results.outputs.regression_result == 'success' && '✅ Passed' || steps.results.outputs.regression_result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }}",         "short": true },
+                    { "title": "Reports",          "value": "<${{ steps.results.outputs.acs_url }}|ACS Tests> | <${{ steps.results.outputs.fs_url }}|Full Submissions> | <${{ steps.results.outputs.wf_url }}|Workflows> | <${{ steps.results.outputs.ingestion_url }}|Ingestion Tests>", "short": false }
+                  ]
+                }
+              ]
+            }

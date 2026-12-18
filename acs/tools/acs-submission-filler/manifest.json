@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "ACS Submission Filler (QA)",
+  "version": "0.1.0",
+  "description": "Dev/QA helper: one click fills an ACS journal submission form (manuscript type, title, abstract, file uploads, funding, radio forms, details). Reuses the selectors from the Playwright suite.",
+  "action": {
+    "default_title": "ACS Submission Filler",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://publish.acs.org/*",
+    "https://publishprep.acs.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://publish.acs.org/app/submission*",
+        "https://publishprep.acs.org/app/submission*"
+      ],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://publish.acs.org/app/submission*",
+        "https://publishprep.acs.org/app/submission*"
+      ],
+      "js": ["config.js", "filler.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["files/*.docx"],
+      "matches": [
+        "https://publish.acs.org/*",
+        "https://publishprep.acs.org/*"
+      ]
+    }
+  ]
+}

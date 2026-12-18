@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ASM Submission Filler (QA)",
+  "version": "0.1.0",
+  "description": "Dev/QA helper: one click fills an ASM (ChronosHub) journal submission form — manuscript type, title, abstract, and file uploads. Companion to the ACS filler.",
+  "action": {
+    "default_title": "ASM Submission Filler",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "host_permissions": ["https://asm-test.chronoshub.io/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://asm-test.chronoshub.io/app/submission*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://asm-test.chronoshub.io/app/submission*"],
+      "js": ["config.js", "filler.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["files/*.docx"],
+      "matches": ["https://asm-test.chronoshub.io/*"]
+    }
+  ]
+}

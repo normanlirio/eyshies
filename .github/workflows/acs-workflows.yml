@@ -1,0 +1,1068 @@
+name: "ACS Workflow Tests"
+
+on:
+  # Run AFTER "ACS Tests" finishes rather than on an independent cron. ACS Tests'
+  # submissions-setup (account3) repopulates the Under-Consideration manuscripts
+  # this suite consumes each run (unsubmit → Awaiting Submission, reject →
+  # Decision Made). A fixed 05:00 cron fired at the same time as Full Submissions/
+  # Ingestion and did NOT wait for ACS Tests, so scheduled workflow-setup scanned
+  # stale/already-consumed manuscripts → "not in Awaiting Submission / doesn't
+  # exist". workflow_run mirrors the manual "run ACS Tests first" ordering.
+  # Fires regardless of ACS Tests' conclusion (per decision).
+  workflow_run:
+    workflows: ["ACS Tests"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment to run tests on"
+        required: false
+        default: "staging"
+      feature_flags:
+        description: "Enable feature flags (newAuthorDashboard)"
+        required: false
+        default: "false"
+        type: boolean
+
+# One run of this pipeline at a time. Every job here signs in as the shared
+# author accounts and commits real Scholar1 decisions, so two overlapping runs
+# fight over the same manuscripts — the class of problem behind the 2026-10-02
+# "different job fails every run" entry in acs/CLAUDE.md.
+#
+# This does NOT serialise the jobs inside a run: they still fan out in parallel
+# per their `needs` graph. It only queues a second RUN of this same workflow
+# (most often a manual dispatch landing on top of the scheduled cascade).
+#
+# cancel-in-progress is deliberately false. These jobs commit editorial decisions
+# in Scholar1; killing one mid-flight can leave a manuscript with a decision
+# selected but never committed, which is exactly the wedged state that made
+# workflow-revision deadlock on jo-2026-021459 for three days (2026-10-01).
+# A queued run is cheap; a wedged manuscript is not.
+concurrency:
+  group: acs-workflow-tests
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+
+jobs:
+  # Enforce a >=5 min gap after "ACS Tests" finishes before this suite starts.
+  # workflow_run fires ~immediately on completion; the gap lets ACS Tests'
+  # submissions-setup (account3) settle its Under-Consideration manuscripts so
+  # workflow-setup scans fresh, unconsumed data. Skipped on manual dispatch.
+  wait:
+    runs-on: ubuntu-latest
+    steps:
+      # 20 minutes, raised from 5 on 2026-10-26, and the number is MEASURED.
+      #
+      # Five was not enough: ACS Tests submitted ja-2026-213292 at 06:19 and
+      # ended 06:21:33, this chain was created 06:21:35, and after the 5-min
+      # wait workflow-setup scanned at 06:29 — a 10-minute-old manuscript that
+      # Scholar1 had still not made editorially actionable, so unsubmit found no
+      # Unsubmit link (run 40279351583, JA).
+      #
+      # Measured the actual lag by submitting a fresh OL manuscript and retrying
+      # the unsubmit every ~3 min:
+      #     submitted 07:12
+      #     07:18 / 07:22 / 07:25 / 07:29  no Unsubmit link
+      #     07:32  unsubmit succeeded
+      # i.e. ~20 MINUTES from submission before Scholar1 will act on it. Note the
+      # manuscript had a real msc id on the author dashboard well before that —
+      # the id appearing is NOT the readiness signal, so do not use it as one.
+      #
+      # Budget: the last submissions land ~2 min before ACS Tests completes, and
+      # this chain needs ~4 more min after the wait (resolve-flags, setup-auth,
+      # workflow-setup) before unsubmit runs. 20 min of wait puts the manuscript
+      # at ~26 min old by then, which clears the measured 20 with margin.
+      #
+      # NOTE this is a WAIT, not a separate cron, and that is deliberate: this
+      # workflow has no cron of its own precisely because a fixed 05:00 one was
+      # tried and failed the OTHER way — it did not wait for ACS Tests to
+      # repopulate and scanned stale/already-consumed manuscripts (see the
+      # workflow_run rationale at the top of this file). The dependency has to
+      # stay; only the settle time is tunable.
+      #
+      # If unsubmit still reports "has no Unsubmit link in Scholar1", raise this
+      # further rather than retrying the test — the manuscript is simply not
+      # registered yet.
+      # 40 min, raised from 20 on 2026-11-13. This wait is the ONLY gap between
+      # ACS Tests submitting as account 3 and workflow-setup scanning for those
+      # manuscripts, and the measured Scholar1 registration lag is ~20 min
+      # (2026-10-26) — scanUnderConsideration() skips a card still reading
+      # "Awaiting Manuscript ID", so at 20 min account 3 contributes NOTHING.
+      #
+      # It used to be masked: while ACS Tests was failing it took ~60 min, so the
+      # manuscripts were ~75 min old by scan time and account 3 read 8/8. Fixing
+      # setup-auth cut ACS Tests to ~7 min, the chain started ~50 min earlier,
+      # and account 3 dropped to 0/8 — leaving the whole chain on account 2's
+      # backlog, which then ran out (run 43364188969: reject targets 2/8).
+      #
+      # To tune: read workflow-setup's own census lines, NOT the job's pass/fail.
+      # `manuscript census — account3: N/8` counts UNSUBMIT ids; the reject slot
+      # has its own `reject targets — N/8` line and is what feeds resubmissions.
+      - name: Wait 40 minutes after ACS Tests
+        if: github.event_name == 'workflow_run'
+        run: sleep 2400
+
+  # Resolve the feature-flag value ONCE for the whole suite so a toggle checked
+  # when running "ACS Tests" propagates here. workflow_run can't read the upstream
+  # run's inputs, so ACS Tests records its resolved value as a "feature-flags"
+  # artifact and we read it back from the triggering run. Precedence:
+  #   manual dispatch of THIS workflow > value ACS Tests recorded > repo variable.
+  resolve-flags:
+    needs: wait
+    runs-on: ubuntu-latest
+    outputs:
+      feature_flags: ${{ steps.resolve.outputs.value }}
+    steps:
+      - name: Resolve feature flag
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Manual dispatch of THIS workflow: the toggle chosen here wins.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "value=${{ github.event.inputs.feature_flags || 'false' }}" >> "$GITHUB_OUTPUT"
+            echo "Resolved from manual dispatch input"
+            exit 0
+          fi
+          # Triggered by ACS Tests: reuse the value it recorded so the toggle
+          # checked there propagates. Fall back to the repo variable if missing.
+          if gh run download "${{ github.event.workflow_run.id }}" \
+               --repo "${{ github.repository }}" \
+               --name feature-flags --dir ff 2>/dev/null; then
+            value="$(tr -d '[:space:]' < ff/feature-flags.txt)"
+            echo "value=${value:-false}" >> "$GITHUB_OUTPUT"
+            echo "Resolved from ACS Tests artifact: ${value:-false}"
+          else
+            echo "value=${{ vars.ACS_FF_AUTHOR_DASHBOARD || 'false' }}" >> "$GITHUB_OUTPUT"
+            echo "feature-flags artifact not found — fell back to repo variable"
+          fi
+
+  setup-auth:
+    needs: [wait, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Run auth setup
+        run: npx playwright test --project=setup-auth
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+
+      - name: Upload auth state
+        uses: actions/upload-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+          retention-days: 1
+
+  # Editor-login spine — the four steps that all drive the SINGLE Scholar1 admin
+  # login: workflow-setup seeds the msc ids, then unsubmit/reject/revision each
+  # decision AS the editor. They share one login and one data chain, so they can
+  # never run concurrently anyway. Collapsing them from four serial jobs (each a
+  # fresh VM) into one job removes ~3 setup cycles and every msc-ids/auth artifact
+  # hop between them — the whole chain runs on one filesystem.
+  #
+  # Steps run in order; a failing step stops the rest, exactly like the old
+  # needs-chain did (unsubmit fails → reject/revision don't run). Per-step
+  # outcomes are captured for the Slack report (see "Record spine step outcomes").
+  # The author-side dashboard/ingestion verifies stay as their own jobs below so
+  # each keeps its own red/green in the Actions UI.
+  workflow-spine:
+    needs: [setup-auth, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    env:
+      ENV: ${{ github.event.inputs.env || 'staging' }}
+      ACS: ${{ secrets.ACS_ID }}
+      PW: ${{ secrets.ACS_PW }}
+      WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+      WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+      FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+      CI: true
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - name: Verify account2 + account3 auth
+        run: |
+          # workflow-setup scans BOTH accounts (account3 via pageManager,
+          # account2 via a separate context). If account2's state is missing the
+          # account2 scan silently returns nothing and the stale-entry cleanup
+          # wipes every account2 id — fail loudly instead.
+          for acct in account2 account3; do
+            f="tests/system/fixtures/auth/auth-$acct.json"
+            if [ ! -f "$f" ] || [ ! -s "$f" ]; then
+              echo "ERROR: auth-$acct.json missing or empty"
+              exit 1
+            fi
+          done
+          echo "account2 + account3 auth verified"
+
+      - name: Run workflow-setup
+        id: setup
+        run: npx playwright test --project=workflow-setup --reporter=list,blob
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report/setup
+
+      - name: Run workflow-unsubmit
+        id: unsubmit
+        run: npx playwright test --project=workflow-unsubmit --reporter=list,blob
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report/unsubmit
+
+      - name: Run workflow-reject-resubmit
+        id: reject
+        run: npx playwright test --project=workflow-reject-resubmit --reporter=list,blob
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report/reject
+
+      - name: Run workflow-revision
+        id: revision
+        run: npx playwright test --project=workflow-revision --reporter=list,blob
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report/revision
+
+      # Per-step outcomes for the Slack report. Collapsing the spine means the old
+      # per-job conclusions (workflow-unsubmit / workflow-reject-resubmit) no
+      # longer exist as jobs, so acs-ingestion.yml's notify-slack reads these
+      # step outcomes from this artifact instead. Runs on always() so a mid-chain
+      # failure still records what each step did (later steps read "skipped").
+      - name: Record spine step outcomes
+        if: always()
+        run: |
+          cat > spine-outcomes.json <<EOF
+          {
+            "setup":    "${{ steps.setup.outcome }}",
+            "unsubmit": "${{ steps.unsubmit.outcome }}",
+            "reject":   "${{ steps.reject.outcome }}",
+            "revision": "${{ steps.revision.outcome }}"
+          }
+          EOF
+          cat spine-outcomes.json
+
+      - name: Upload spine outcomes
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: spine-outcomes
+          path: acs/spine-outcomes.json
+          retention-days: 1
+          if-no-files-found: warn
+
+      # revision writes revisionMscId back into msc-ids.json; upload the FINAL
+      # state once here (setup ids + revisionMscId) so the dashboard jobs verify
+      # exactly what was processed. Replaces the old setup-then-revision two-upload
+      # dance — it's all one filesystem now.
+      - name: Upload msc-ids
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/msc-ids.json
+          retention-days: 1
+          if-no-files-found: warn
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-spine
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-spine
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  workflow-unsubmit-dashboard:
+    needs: [setup-auth, workflow-spine, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-unsubmit-dashboard
+        id: run_tests
+        run: npx playwright test --project=workflow-unsubmit-dashboard --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-unsubmit-dashboard
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-unsubmit-dashboard
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-unsubmit-dashboard
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Author-side verify for the reject decision. Runs after the spine (which did
+  # the reject) and after unsubmit-dashboard, preserving the original serialization
+  # of the author-dashboard reads.
+  workflow-reject-dashboard:
+    needs: [setup-auth, workflow-spine, workflow-unsubmit-dashboard, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-reject-dashboard
+        id: run_reject_dashboard
+        run: npx playwright test --project=workflow-reject-dashboard --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-reject-dashboard
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_reject_dashboard.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-reject-dashboard
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_reject_dashboard.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-reject-dashboard
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Resubmit setup — the reject flow (in the spine) leaves rejected manuscripts in
+  # "Decision Made"; this resubmits one per journal (Start Resubmission → upload →
+  # append "- Resubmission test" to title → submit), seeding the
+  # resubmission-ingestion verify that follows.
+  workflow-resubmissions:
+    needs: [setup-auth, workflow-spine, workflow-reject-dashboard, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-resubmissions
+        id: run_resubmissions
+        run: npx playwright test --project=workflow-resubmissions --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      # What this run actually resubmitted, so workflow-resubmission-ingestion
+      # can skip the journals that had nothing rather than failing them.
+      # A SEPARATE artifact on purpose: re-uploading msc-ids with overwrite from
+      # here would race the three revision jobs, which run concurrently with this
+      # one and are downloading that same artifact.
+      # if: always() so a partial run still hands over the journals it finished.
+      - name: Upload resubmitted journals
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: resubmitted-journals
+          path: acs/tests/system/fixtures/data/resubmitted.json
+          if-no-files-found: ignore
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-resubmissions
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_resubmissions.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-resubmissions
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_resubmissions.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-resubmissions
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Resubmission ingestion verify — confirms S1 re-ingested the resubmitted
+  # manuscripts (found by the "- Resubmission test" title marker in Under
+  # Consideration). Runs after the resubmit setup seeds them.
+  workflow-resubmission-ingestion:
+    needs: [setup-auth, workflow-spine, workflow-resubmissions, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      # Which journals workflow-resubmissions actually resubmitted. Absent means
+      # the spec verifies every journal (its documented fallback), so this must
+      # not fail the job when the upstream step produced nothing.
+      - name: Download resubmitted journals
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: resubmitted-journals
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-resubmission-ingestion
+        id: run_resubmission_ingestion
+        run: npx playwright test --project=workflow-resubmission-ingestion --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-resubmission-ingestion
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_resubmission_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-resubmission-ingestion
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_resubmission_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-resubmission-ingestion
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Author-side verify for the revision decision (done in the spine) — mirrors
+  # workflow-reject-dashboard. Runs after reject-dashboard to keep the author
+  # dashboard reads serialized.
+  workflow-revision-dashboard:
+    needs: [setup-auth, workflow-spine, workflow-reject-dashboard, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-revision-dashboard
+        id: run_revision_dashboard
+        run: npx playwright test --project=workflow-revision-dashboard --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-revision-dashboard
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_revision_dashboard.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-revision-dashboard
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_revision_dashboard.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-revision-dashboard
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Revision submission — mirrors workflow-resubmissions, but for manuscripts
+  # under an Immediate Major Revision decision. The revision flow leaves them
+  # in "Decision Made" with a Start Revision button; this resubmits one per
+  # journal (Start Revision → upload manuscript + cover letter → answer
+  # Permissions and Credit Lines [+ Cover Art Submission if shown] → append
+  # "- Revision test" to the title → submit), seeding the revision-ingestion
+  # verify.
+  workflow-revision-submissions:
+    needs: [setup-auth, workflow-spine, workflow-revision-dashboard, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-revision-submissions
+        id: run_revision_submissions
+        run: npx playwright test --project=workflow-revision-submissions --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-revision-submissions
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_revision_submissions.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-revision-submissions
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_revision_submissions.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-revision-submissions
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Ingestion verify for revised manuscripts — mirrors
+  # workflow-resubmission-ingestion, keyed on the "- Revision test" title marker
+  # (the resubmitted revision gets a new id, so lookup is by title). Read-only.
+  # Runs after workflow-revision-submissions seeds the cards.
+  workflow-revision-ingestion:
+    needs: [setup-auth, workflow-spine, workflow-revision-submissions, resolve-flags]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      # Needed for the per-journal skip: the spec reads revisionMscId to tell
+      # "workflow-revision skipped this journal" from "the revision failed to
+      # ingest". Without it the committed msc-ids.json is used, which no job writes
+      # back, so every journal would look un-revised.
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      - name: Run workflow-revision-ingestion
+        id: run_revision_ingestion
+        run: npx playwright test --project=workflow-revision-ingestion --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-revision-ingestion
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_revision_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-revision-ingestion
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_revision_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-revision-ingestion
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Immediate Transfer after Editorial Review — the Scholar1 decision that offers
+  # the author a different journal (workflow.transfer.ts, all 8 journals; narrow
+  # with TRANSFER_JOURNALS). Runs off the spine rather than at the tail of either
+  # ingestion chain: its candidates are resolved in ONE live scan of "Under
+  # Consideration" at the start of the run, so by then unsubmit/reject/revision
+  # have already pulled their manuscripts out and whatever is left is spare. That
+  # snapshot is also why it can't collide with the later chains — the cards
+  # workflow-resubmissions / workflow-revision-submissions push back into Under
+  # Consideration don't exist yet when this scans, so the two *-ingestion verifies
+  # keep their manuscripts.
+  #
+  # It signs in as the Scholar1 EDITOR, and Scholar1 allows one editor session at
+  # a time — `needs: workflow-spine` is what keeps this off the spine's session.
+  # Don't loosen that to run them side by side.
+  workflow-transfer:
+    # Runs AFTER the whole revision chain, not just off the spine. Two reasons,
+    # both about the SAME manuscript: workflow-revision-submissions appends
+    # TRANSFER_TITLE_SUFFIX (" - For transfer") to the one manuscript it revises
+    # per journal, which is what resolveDesignatedTransfer() selects on — written
+    # at ~11:47 in run 37000948650 while transfer had already finished at 11:47:18,
+    # so off the spine the marker is always one run too late to use. And
+    # workflow-revision-ingestion verifies that same card is back in "Under
+    # Consideration"; committing a transfer decision moves it out, so transferring
+    # first would break the verify. Costs ~3 min of wall-clock (the run already
+    # ends with revision-ingestion) and buys determinism within one run.
+    needs: [setup-auth, workflow-spine, resolve-flags, workflow-revision-ingestion]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      # resolveLiveCandidates prefers a manuscript already tagged for the transfer
+      # slot in msc-ids.json before falling back to the live scan, so give it the
+      # spine's final file. Note this job does NOT re-upload the artifact after
+      # persistCandidates() writes transferMscId back: nothing downstream reads
+      # that slot yet, and an overwrite here would race the dashboard jobs still
+      # downloading the same artifact. Add the re-upload (overwrite: true) at the
+      # same time as a transfer dashboard verify.
+      - uses: actions/download-artifact@v5
+        with:
+          name: msc-ids
+          path: acs/tests/system/fixtures/data/
+
+      # Scholar1 needs time to register the revisions this job acts on. By
+      # design, resolveDesignatedTransfer() selects the manuscript that
+      # workflow-revision-submissions revised MINUTES earlier in this same run
+      # (the " - For transfer" marker), so the card is always brand new. The
+      # author dashboard shows it immediately — workflow-revision-ingestion
+      # verifies exactly that, and passes — but the EDITOR side lags, and
+      # MSCDetails.clickMakeRecommendationOrAssignExecutiveEditor() only waits
+      # 13s (8s + 5s) before giving up with "manuscript may not be in the
+      # Scholar1 editorial queue yet".
+      #
+      # Run 40249069628 (2026-10-26) failed exactly there: revision-submissions
+      # ended 01:13:49, transfer started 01:15:08 — ~1 min later — and died on
+      # ol-2026-04520w.R1, both attempts. Job ordering was already correct
+      # (needs: workflow-revision-ingestion, honoured), so this is lag, not
+      # sequencing.
+      #
+      # Same remedy as the ingestion suite's 300s wait: if transfer still
+      # reports "not in the Scholar1 editorial queue yet", BUMP THIS rather than
+      # adding test retries.
+      - name: Wait for Scholar1 to register the revised manuscripts
+        run: sleep 300
+
+      - name: Run workflow-transfer
+        id: run_transfer
+        run: npx playwright test --project=workflow-transfer --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          WORKFLOW_USER: ${{ secrets.ACS_WORKFLOW_USER }}
+          WORKFLOW_PW: ${{ secrets.ACS_WORKFLOW_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-transfer
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_transfer.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-transfer
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_transfer.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-transfer
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Accepting the offer is the AUTHOR half of transfer, and it is the only thing
+  # that verifies the Scholar1 decision actually landed: it checks the source card
+  # flipped to "Transfer Offer Accepted", resolves the draft the acceptance left
+  # behind by `data-qa-id`, and starts it in the target journal. Without it,
+  # workflow-transfer is a step that commits decisions nobody ever reads back.
+  workflow-transfer-accept:
+    needs: [setup-auth, resolve-flags, workflow-transfer]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      # A committed transfer decision does NOT reach the author dashboard
+      # immediately. On 2026-10-23 workflow-transfer committed 8/8 and an accept
+      # run ~5 minutes later saw ONE journal offered — the other seven had not
+      # propagated yet. This wait is therefore conservative rather than measured:
+      # 20 min matches the settle the unsubmit path needed for the same class of
+      # Scholar1 -> dashboard lag.
+      #
+      # A short wait does not fail the job, it UNDER-REPORTS: the step accepts
+      # whichever offers have landed and skips the rest, so it stays green having
+      # done a fraction of the work. Read the step's own
+      # `Transfer Offered — account3: … | account2: …` census line to see how many
+      # journals it actually acted on, and BUMP THIS if that list is short.
+      - name: Wait for transfer offers to reach the author dashboard
+        run: sleep 1200
+
+      - name: Run workflow-transfer-accept
+        id: run_transfer_accept
+        run: npx playwright test --project=workflow-transfer-accept --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      # What this run actually transferred AND SUBMITTED, so
+      # workflow-transfer-ingestion can skip the journals that had no transfer
+      # rather than failing them. A SEPARATE artifact for the same reason
+      # resubmitted-journals is one: re-uploading msc-ids from here would race
+      # the jobs that are downloading it.
+      # if: always() so a partial run still hands over the journals it finished.
+      - name: Upload transferred journals
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: transferred-journals
+          path: acs/tests/system/fixtures/data/transferred.json
+          if-no-files-found: ignore
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-transfer-accept
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_transfer_accept.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-transfer-accept
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_transfer_accept.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-transfer-accept
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Transfer ingestion verify — confirms S1 ingested the manuscripts submitted
+  # through the transfer path (found by the "- Transfer test" title marker in
+  # Under Consideration, under the TARGET journal). Runs after the accept step,
+  # which is what accepts the offer, starts the draft it leaves behind and
+  # submits it.
+  workflow-transfer-ingestion:
+    needs: [setup-auth, resolve-flags, workflow-transfer-accept]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/acs-setup
+
+      - name: Download auth-state
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      # Which journals workflow-transfer-accept actually submitted. Absent means
+      # the spec verifies every journal (its documented fallback), so this must
+      # not fail the job when the upstream step produced nothing.
+      - name: Download transferred journals
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: transferred-journals
+          path: acs/tests/system/fixtures/data/
+
+      # A transferred submission reaches "Under Consideration" FAST — measured
+      # 2026-11-16: five of them, across all three target journals, were present
+      # and fully verifiable (card, editorial-review details, submitting agent)
+      # about four minutes after submitting, two of them having been submitted
+      # four minutes earlier.
+      #
+      # So this is deliberately NOT the ~50 min a revision needs to be
+      # re-ingested (2026-10-27). That lag is for a manuscript going BACK to an
+      # editor it already passed through; this one is a new submission in the
+      # target journal and appears on the author's dashboard almost at once. A
+      # 50-minute sleep here would add that to the chain for nothing, and the
+      # chain's length is what the Slack reporter's wait budget is sized against
+      # (see the 2026-11-11 entry in acs/CLAUDE.md).
+      #
+      # BUMP THIS rather than adding test retries if it starts failing on
+      # manuscripts that later turn up.
+      - name: Wait for Scholar1 to ingest the transferred submissions
+        run: sleep 300
+
+      - name: Run workflow-transfer-ingestion
+        id: run_transfer_ingestion
+        run: npx playwright test --project=workflow-transfer-ingestion --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          FEATURE_FLAGS: ${{ needs.resolve-flags.outputs.feature_flags }}
+          CI: true
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-workflow-transfer-ingestion
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: always() && steps.run_transfer_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-workflow-transfer-ingestion
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always() && steps.run_transfer_ingestion.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-workflow-transfer-ingestion
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

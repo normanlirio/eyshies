@@ -1,0 +1,97 @@
+{
+  "user-search-email-miss": {
+    "status": 200,
+    "shape": "null",
+    "why": "TC_090: this answered 400 \"User not found\" until 2026-11-02, then 200 with a null body. The change was invisible until a test went red."
+  },
+  "user-search-email-empty-q": {
+    "status": 400,
+    "shape": {
+      "message": "string"
+    },
+    "why": "The only surviving 400 on this endpoint. If it stops being a client error the suite should know."
+  },
+  "author-types": {
+    "status": 200,
+    "shape": {
+      "data": [
+        {
+          "maxOccurences": "number",
+          "minOccurences": "number",
+          "name": "string",
+          "pkid": "number",
+          "profileId": "string",
+          "sortOrder": "number",
+          "value": "string"
+        }
+      ]
+    },
+    "why": "Author role vocabulary used across author-information specs."
+  },
+  "journal-form-acs-es": {
+    "status": 200,
+    "shape": {
+      "meta": {
+        "configVersion": "null",
+        "journalId": "string",
+        "manuscriptTitleFieldKey": "null",
+        "manuscriptTypeCode": "null",
+        "manuscriptTypeFieldKey": "string",
+        "version": "null",
+        "workflow": "string"
+      },
+      "pages": [
+        {
+          "fieldsets": [
+            {
+              "description": "string",
+              "fields": [
+                {
+                  "answerKey": "null",
+                  "behavior": "null",
+                  "config": {
+                    "clearable": "boolean",
+                    "includeHiddenValues": "boolean",
+                    "initialEmptyOption": "boolean",
+                    "size": "string"
+                  },
+                  "data": {
+                    "labelBy": "string",
+                    "options": [
+                      {
+                        "label": "string",
+                        "value": "string"
+                      }
+                    ],
+                    "valueBy": "string"
+                  },
+                  "display": {
+                    "description": "string",
+                    "label": "string",
+                    "placeholder": "string"
+                  },
+                  "exportKey": "null",
+                  "key": "string",
+                  "questionnaireSource": "null",
+                  "requestKey": "string",
+                  "type": "string",
+                  "validation": {
+                    "required": "string"
+                  }
+                }
+              ],
+              "footer": "null",
+              "key": "string",
+              "name": "string",
+              "order": "number"
+            }
+          ],
+          "key": "string",
+          "order": "number",
+          "title": "string"
+        }
+      ]
+    },
+    "why": "Drives every validation and submission spec — field list, required flags, special-issue options. A renamed field here fails specs three frames away."
+  }
+}

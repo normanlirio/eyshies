@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "journalId": "acs-ea",
+    "manuscriptTypeCode": null,
+    "workflow": "Original",
+    "version": null,
+    "manuscriptTypeFieldKey": "manuscript_type",
+    "manuscriptTitleFieldKey": null,
+    "configVersion": null
+  },
+  "pages": [
+    {
+      "key": "manuscript_type_page",
+      "title": "Manuscript Type",
+      "order": 0,
+      "fieldsets": [
+        {
+          "key": "manuscript_type",
+          "name": "Manuscript Type",
+          "description": "Follow the guidelines in the <a href=\"\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+          "order": 0,
+          "fields": [
+            {
+              "type": "DropdownField",
+              "key": "manuscript_type",
+              "display": {
+                "label": "Manuscript Type",
+                "description": "",
+                "placeholder": "Select"
+              },
+              "validation": {
+                "required": "Please select an option"
+              },
+              "data": {
+                "options": [
+                  {
+                    "value": "Additions and Corrections",
+                    "label": "Additions and Corrections"
+                  },
+                  {
+                    "value": "Article",
+                    "label": "Article"
+                  },
+                  {
+                    "value": "Correspondence/Rebuttal",
+                    "label": "Correspondence/Rebuttal"
+                  },
+                  {
+                    "value": "Feature",
+                    "label": "Feature"
+                  },
+                  {
+                    "value": "Letter to the Editor",
+                    "label": "Letter to the Editor"
+                  },
+                  {
+                    "value": "Perspective",
+                    "label": "Perspective"
+                  },
+                  {
+                    "value": "Policy Analysis",
+                    "label": "Policy Analysis"
+                  },
+                  {
+                    "value": "Review",
+                    "label": "Review"
+                  },
+                  {
+                    "value": "Viewpoint",
+                    "label": "Viewpoint"
+                  },
+                  {
+                    "value": "Editorial",
+                    "label": "Editorial",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Expression of Concern",
+                    "label": "Expression of Concern",
+                    "isHidden": true
+                  },
+                  {
+                    "value": "Retraction",
+                    "label": "Retraction",
+                    "isHidden": true
+                  }
+                ],
+                "labelBy": "label",
+                "valueBy": "value"
+              },
+              "behavior": null,
+              "config": {
+                "clearable": false,
+                "initialEmptyOption": false,
+                "includeHiddenValues": true,
+                "size": "50%"
+              },
+              "exportKey": null,
+              "answerKey": null,
+              "requestKey": "manuscriptType",
+              "questionnaireSource": null
+            }
+          ],
+          "footer": null
+        }
+      ]
+    }
+  ]
+}

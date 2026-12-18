@@ -1,0 +1,42 @@
+{
+  "manuscripts": {
+    "defaultTitle": "automation_test_title",
+    "searchTest": {
+      "fallbackTitle": "automation_test_title"
+    },
+    "viewDecisionTest": {
+      "title": "Journal of the American Chemical Society",
+      "expectedRecipient": "dama@tzc.edu.cn"
+    },
+    "continueSubmissionTest": {
+      "fallbackTitle": "automation_test_title"
+    },
+    "deleteTest": {
+      "fallbackTitle": "automation_test_title"
+    }
+  },
+  "paths": {
+    "dashboard": "/app/dashboard",
+    "authState": "tests/system/fixtures/auth/auth.json"
+  },
+  "columns": {
+    "awaiting": "Awaiting Submission",
+    "consideration": "Under Consideration",
+    "decision": "Decision Made",
+    "preparePublish": "Preparing to Publish",
+    "published": "Published"
+  },
+  "authorDetails": {
+    "role": "Corresponding Author",
+    "name": "Automation QA",
+    "email": "dama@tzc.edu.cn",
+    "affiliations": [
+      {
+        "primary": "Taizhou University"
+      },
+      {
+        "other": ["MTS"]
+      }
+    ]
+  }
+}

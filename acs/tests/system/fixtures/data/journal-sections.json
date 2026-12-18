@@ -1,0 +1,193 @@
+{
+  "manuscript_types": [
+    {
+      "type": "Additions and Corrections",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Article",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Comment",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Communication",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Correspondence/Rebuttal",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Editorial",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Feature",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Letter",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Letter to the Editor",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Note",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Perspective",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Policy Analysis",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Proposal",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Review",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Special Issue Preface",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Reviewer Suggestions",
+        "Editor Preferences",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Spotlight",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    },
+    {
+      "type": "Viewpoint",
+      "required_sections": [
+        "File Upload",
+        "Manuscript Information",
+        "Author Information",
+        "Funding Information",
+        "Details & Comments"
+      ]
+    }
+  ]
+}

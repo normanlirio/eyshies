@@ -1,0 +1,147 @@
+name: "ACS Regression Tests"
+
+on:
+  schedule:
+    - cron: "0 5 * * 1-5" # 5 AM UTC Mon-Fri — same window as ACS Tests
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment to run tests on"
+        required: false
+        default: "staging"
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+
+jobs:
+  setup-auth:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Run auth setup
+        run: npx playwright test --project=setup-auth
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: regression-auth-state
+          path: acs/tests/system/fixtures/auth/
+          retention-days: 1
+
+  regression:
+    needs: setup-auth
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: regression-auth-state
+          path: acs/tests/system/fixtures/auth/
+
+      - name: Run regression tests
+        id: first-run
+        continue-on-error: true
+        run: npx playwright test --project=regression --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          CI: true
+
+      - name: Retry failed tests only
+        if: steps.first-run.outcome == 'failure'
+        run: npx playwright test --project=regression --reporter=list,blob --last-failed
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          CI: true
+
+      - name: Merge reports
+        if: always()
+        run: npx playwright merge-reports --reporter html ./blob-report
+
+      - name: Upload HTML Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report-regression
+          path: acs/playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-regression
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

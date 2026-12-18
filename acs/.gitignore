@@ -1,0 +1,44 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+/allure-report
+/allure-results
+
+# Browser-investigation scratch. `playwright-cli snapshot` and the MCP browser
+# tools write into the CWD, so these land at the acs/ root. They are scratch,
+# never source — see the 2026-09-11 gotcha in CLAUDE.md.
+/.playwright/
+/.playwright-mcp/
+/test-logs
+.env
+claude_mcp_config.json
+/.mcp
+tests/system/fixtures/.DS_Store
+.vscode/
+tests/system/.DS_Store
+network-captures/
+tests/system/specs/workflows/msc-ids.json
+tests/system/fixtures/auth/scholar1-auth.json
+tests/system/fixtures/auth/active-accounts.json
+tests/system/fixtures/auth/rotation-*.json
+tests/system/fixtures/data/workflow-pending/
+# Per-run record of what workflow-resubmissions resubmitted; rides a CI
+# artifact to workflow-resubmission-ingestion. Never a committed input.
+tests/system/fixtures/data/resubmitted.json
+# Same, for what workflow-transfer-accept transferred and submitted; rides a CI
+# artifact to workflow-transfer-ingestion.
+tests/system/fixtures/data/transferred.json
+tools/manuscript-samples/
+
+
+# Codebase context cache (regenerated daily, machine-local)
+.claude/cache/
+
+.DS_Store
+

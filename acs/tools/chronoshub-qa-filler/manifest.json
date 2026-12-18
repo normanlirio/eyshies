@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "ChronosHub QA Filler (ACS + ASM)",
+  "version": "2.0.0",
+  "description": "Dev/QA helper: fills ACS and ASM submission forms, and sets up the Scholar1 editor workflows (unsubmit, reject & resubmit, revision, transfer) for one manuscript. Never commits a decision \u2014 that click stays yours.",
+  "action": {
+    "default_title": "ChronosHub QA Filler",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "workflows/runner.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "tabs"],
+  "host_permissions": [
+    "https://publish.acs.org/*",
+    "https://publishprep.acs.org/*",
+    "https://asm-test.chronoshub.io/*",
+    "https://acs-impl.manuscriptcentral.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://publish.acs.org/app/submission*",
+        "https://publishprep.acs.org/app/submission*"
+      ],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://publish.acs.org/app/submission*",
+        "https://publishprep.acs.org/app/submission*"
+      ],
+      "js": ["acs/config.js", "acs/filler.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://asm-test.chronoshub.io/app/submission*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://asm-test.chronoshub.io/app/submission*"],
+      "js": ["asm/config.js", "asm/filler.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["files/*.docx"],
+      "matches": [
+        "https://publish.acs.org/*",
+        "https://publishprep.acs.org/*",
+        "https://asm-test.chronoshub.io/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1461 @@
+﻿Journal Name,SubmissionGroups,ManuscriptTypes,Visible to Author,ManuscriptStatus,Abstract Required,File Designation & Extensions,Title Max Display,Max # of Institutions per Author,Submitting Author ORCID Required,Preferred Reviewers,Preferred Editors,Non-Preferred Editors,Non-Preferred Reviewers,Special Issue,Data Availability Statement,CIF Data Collection*,Primary Research Data,(No longer needed) FID for Publication,Funding Information,Open Access Mandates*,Conflict of Interest*,Previous Submission to This Journal*,Terms and Conditions*,Covers question,Permissions and Credit Lines,Section,Submission Questions
+Organic Letters,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,No,No,No,None,Yes,Yes - Required - Dependency Question,Yes,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Additions and Corrections Rev,Additions and Corrections,Yes,REVISED,No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,Yes,Yes and Optional,No,No,No,None,Yes,Yes - Required - Dependency Question,Yes,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Communication,Communication,Yes,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,No,,Yes,Yes - Required - Dependency Question,Yes,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Communication Rev,Communication,Yes,REVISED,Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,No,,Yes,Yes - Required - Dependency Question,Yes,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,No,No,No,No,OL-5,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Editorial Rev,Editorial,No,REVISED,No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,Yes,No,No,No,No,OL-5,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Expression of Concern Rev,Expression of Concern,No,REVISED,No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,Yes,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Organic Letters,Retraction Rev,Retraction,No,REVISED,No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,Yes,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Additions and Corrections - REV,Additions and Corrections,Yes,REVISED,No,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Article - REV,Article,Yes,REVISED,Yes,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,No,No,No,No,No,,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,No,No,No,No,,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Featured Article,Featured Article,No,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Featured Article - REV,Featured Article,No,REVISED,Yes,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,JOCSynopsis,JOCSynopsis,No,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,JOCSynopsis - REV,JOCSynopsis,No,REVISED,Yes,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Note,Note,Yes,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Note - REV,Note,Yes,REVISED,Yes,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,No,No,No,No,No,"JO-3
+JO-4",No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Editorial - REV,Editorial,No,REVISED,No,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,No,No,No,No,"JO-3
+JO-4",No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Perspective,Perspective,No,"SUBMITTED,RESUBMITTED",Yes,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Perspective - REV,Perspective,No,REVISED,Yes,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,Yes and Optional,Yes,No,Yes,"JO-3
+JO-4",Yes,Yes - Required - Dependency Question,Yes and no CDB answer,Yes,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Compound Characterization Checklist
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,No,No,No,No,No,,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+The Journal of Organic Chemistry,Retraction - REV,Retraction,No,REVISED,No,"Compound Characterization Checklist
+Cover Art
+Cover Art Caption
+FID for Publication
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Other files for Editors only",400,4,Yes,No,No,No,No,,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Additions and Corrections - REV,Additions and Corrections,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Article - REV,Article,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,
+ACS Sensors,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,
+ACS Sensors,Comment,Comment,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Comment - REV,Comment,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Letter,Letter,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Letter - REV,Letter,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Perspective,Perspective,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Perspective - REV,Perspective,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Review,Review,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Review - REV,Review,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Sensors,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,,
+ACS Sensors,Editorial - REV,Editorial,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,"SE-3
+SE-4",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,,
+ACS Sensors,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,
+ACS Sensors,Retraction - REV,Retraction,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,
+ACS Omega,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Additions and Corrections - REV,Additions and Corrections,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Article - REV,Article,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Mini-Review,Mini-Review,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Mini-Review - REV,Mini-Review,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Perspective,Perspective,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,No,No,,
+ACS Omega,Perspective - REV,Perspective,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,Yes - Required,Yes- Required,,
+ACS Omega,Review,Review,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,No,No,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Review - REV,Review,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,Yes - Required,Yes- Required,,"Submission Questions
+Custom Questions JATS mapping"
+ACS Omega,Viewpoint,Viewpoint,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,No,No,,
+ACS Omega,Viewpoint - REV,Viewpoint,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,Yes,,,,,,Yes,,Yes,Yes,Yes,Yes - Required,Yes- Required,,
+ACS Omega,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,"AO-2
+AO-1",,,,,Yes,,No,Yes,Yes,Yes - Required,No,,
+ACS Omega,Editorial - REV,Editorial,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,"AO-2
+AO-1",,,,,Yes,,No,Yes,Yes,Yes - Required,Yes- Required,,
+ACS Omega,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,,No,Yes,Yes,No,No,,
+ACS Omega,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,,No,Yes,Yes,No,Yes- Required,,
+ACS Omega,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,,No,Yes,Yes,No,No,,
+ACS Omega,Retraction - REV,Retraction,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,,No,Yes,Yes,No,Yes- Required,,
+ACS Applied Materials & Interfaces,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,No,No,No,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Additions and Corrections - REV,Additions and Corrections,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,No,No,No,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Additions and Corrections REV,Additions and Corrections,Yes,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,No,No,No,No,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"JA-1
+JA-2",No,Yes - Required - Dependency Question,No,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Article REV,Article,Yes,REVISED,Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JA-1
+JA-2",No,Yes - Required - Dependency Question,No,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Comment,Comment,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-14,,No,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,
+Journal of the American Chemical Society,Comment REV,Comment,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-14,,No,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,Yes- Required,,
+Journal of the American Chemical Society,Communication,Communication,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"JA-1
+JA-2",No,Yes - Required - Dependency Question,No,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Communication REV,Communication,Yes,REVISED,Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JA-1
+JA-2",No,Yes - Required - Dependency Question,No,No,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,JA-1,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,,
+Journal of the American Chemical Society,Editorial REV,Editorial,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,JA-1,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,,
+Journal of the American Chemical Society,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,
+Journal of the American Chemical Society,Expression of Concern REV,Expression of Concern,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,
+Journal of the American Chemical Society,Perspective,Perspective,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,No,No,No,AM-14,,Yes - Required - Dependency Question,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,,
+Journal of the American Chemical Society,Perspective REV,Perspective,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,No,No,AM-14,,Yes - Required - Dependency Question,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,,
+Journal of the American Chemical Society,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,
+Journal of the American Chemical Society,Retraction REV,Retraction,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,
+Journal of the American Chemical Society,Spotlight,Spotlight,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,AM-14,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,,
+Journal of the American Chemical Society,Spotlight REV,Spotlight,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-14,,No,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,,
+Journal of the American Chemical Society,Proposal,Proposal,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,No,No,No,No,No,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of the American Chemical Society,Proposal REV,Proposal,Yes,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,No,No,No,No,No,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,"AM-Section-1
+AM-Section-2
+AM-Section-3
+AM-Section-4
+AM-Section-5
+AM-Section-6
+AM-Section-7","Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Article - REV,Article,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,"AM-Section-1
+AM-Section-2
+AM-Section-3
+AM-Section-4
+AM-Section-5
+AM-Section-6","Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Comment,Comment,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and Optional,Yes,Yes,Yes,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Comment - REV,Comment,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Perspective,Perspective,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,
+ACS Applied Materials & Interfaces,Perspective - REV,Perspective,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,
+ACS Applied Materials & Interfaces,Review,Review,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,
+ACS Applied Materials & Interfaces,Review - REV,Review,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,
+ACS Applied Materials & Interfaces,Spotlight on Applications,Spotlight on Applications,No,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,
+ACS Applied Materials & Interfaces,Spotlight on Applications - REV,Spotlight on Applications,No,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,Yes and 5 Mandatory,Yes,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,
+ACS Applied Materials & Interfaces,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,None,
+ACS Applied Materials & Interfaces,Editorial - REV,Editorial,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,"AM-14
+AM-3
+AM-4
+AM-9
+AM-11
+AM-15",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,None,
+ACS Applied Materials & Interfaces,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+ACS Applied Materials & Interfaces,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+ACS Applied Materials & Interfaces,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+ACS Applied Materials & Interfaces,Retraction - REV,Retraction,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+ACS Applied Materials & Interfaces,Proposal,Proposal,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,No,No,No,No,No,None,No,No,No,,No,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+ACS Applied Materials & Interfaces,Proposal - REV,Proposal,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Web Enhanced Object
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,No,No,No,,No,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Additions and Corrections - REV,Additions and Corrections,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,"ES-Section-1
+ES-Section-2
+ES-Section-3
+ES-Section-4
+ES-Section-5
+ES-Section-6
+ES-Section-7
+ES-Section-8
+ES-Section-9","Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Article - REV,Article,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,ES-Section-1,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Correspondence/Rebuttal,Correspondence/Rebuttal,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Correspondence/Rebuttal - REV,Correspondence/Rebuttal,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Review,Review,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Review - REV,Review,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Perspective,Perspective,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Perspective - REV,Perspective,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Feature Article,Feature,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,No,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Feature Article - REV,Feature,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,Yes and Optional,No,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Policy Analysis,Policy Analysis,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Policy Analysis - REV,Policy Analysis,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+Environmental Science & Technology,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+Environmental Science & Technology,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+Environmental Science & Technology,Retraction - REV,Retraction,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,AM-2 - DISABLE as of 8-Dec-2025,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+Environmental Science & Technology,Letter to the Editor,Letter to the Editor,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,No,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Letter to the Editor - REV,Letter to the Editor,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Editorial,Editorial,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Editorial - REV,Editorial,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Spotlight,Spotlight,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Spotlight - REV,Spotlight,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Viewpoint,Viewpoint,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Environmental Science & Technology,Viewpoint - REV,Viewpoint,Yes,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript",400,4,Yes,No,No,No,No,"ES-3 - DISABLE (as of 12-Dec-2025)
+ES-5 - DISABLE (as of 12-Dec-2025)
+ES-7
+ES-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Additions and Corrections,Additions and Corrections,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,None,No,No,No,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Additions and Corrections-REV,Additions and Corrections,Yes,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Article,Article,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,"JF-Section-1
+JF-Section-2
+JF-Section-3
+JF-Section-4
+JF-Section-5
+JF-Section-6
+JF-Section-7
+JF-Section-8
+JF-Section-9
+JF-Section-10","Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Article-REV,Article,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,"JF-Section-1
+JF-Section-2
+JF-Section-3
+JF-Section-4
+JF-Section-5
+JF-Section-6
+JF-Section-7
+JF-Section-8
+JF-Section-9
+JF-Section-10","Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Correspondence/Rebuttal,Correspondence/Rebuttal,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Correspondence/Rebuttal-REV,Correspondence/Rebuttal,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Perspective,Perspective,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Perspective - REV,Perspective,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Review,Review,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Review-REV,Review,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Special Issue Preface,Special Issue Preface,Yes,"SUBMITTED,RESUBMITTED",Yes,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Special Issue Preface-REV,Special Issue Preface,Yes,REVISED,Yes,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,Yes and Optional,Yes,Yes,Yes,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Viewpoint,Viewpoint,Yes,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",No,No,No,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Viewpoint - REV,Viewpoint,Yes,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,Yes,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Announcements,Announcement,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Announcements-REV,Announcement,No,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Editorial,Editorial,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,No,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Editorial - REV,Editorial,No,REVISED,No,"Cover Art
+Cover Art Caption
+Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,"JF-1
+JF-2
+JF-3
+JF-4 - DISABLED - should not appear https://acsit.atlassian.net/browse/PRODUCT-1586
+
+JF-5
+JF-6 - DISABLE (as of 8-Dec-2025)
+JF-7 - DISABLE (as of 8-Dec-2025)
+JF-8",,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,Yes - Required,Yes- Required,None,"Submission Questions
+Custom Questions JATS mapping"
+Journal of Agricultural and Food Chemistry,Expression of Concern,Expression of Concern,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+Journal of Agricultural and Food Chemistry,Expression of Concern - REV,Expression of Concern,No,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+Journal of Agricultural and Food Chemistry,Retraction,Retraction,No,"SUBMITTED,RESUBMITTED",No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,No,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,No,None,
+Journal of Agricultural and Food Chemistry,Retraction - REV,Retraction,No,REVISED,No,"Manuscript PDF File
+Other files for Editors only
+Supporting Information for Publication
+Supporting Information for Review Only
+Graphic for manuscript
+Web Enhanced Object",400,4,Yes,No,No,No,No,None,,,,,Yes,Yes - Required - Dependency question,No,Yes,Yes,No,Yes- Required,None,
+Journal of Agricultural and Food Chemistry,,,Yes,,Yes,,400,4,No,,,,,None,,,,,Yes,,,,,,,,
+,,,Yes,REVISED,Yes,,400,4,No,,,,,None,,,,,Yes,,,,,Yes - Required,,,
+,,,Yes,,Yes,,400,4,No,,,,,None,,,,,Yes,,,,,,,,
+Journal of the American Chemical Society,,,Yes,,Yes,,400,4,No,,,,,None,,,,,Yes,,,,,,,,

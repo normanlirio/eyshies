@@ -1,0 +1,115 @@
+{
+  "se": {
+    "account2": {
+      "mscId": "se-2026-05862n",
+      "title": "Test Ingestion - ACS_SE 1216-0521 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "se-2026-05864q",
+      "title": "WF:reject - ACS_SE 1216-1826 - Article",
+      "rejectMscId": "se-2026-05863y",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "se-2026-05865m"
+    }
+  },
+  "ol": {
+    "account2": {
+      "mscId": "ol-2026-05313g",
+      "title": "Test Ingestion - ACS_OL 1216-0517 - Communication",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "ol-2026-05315t",
+      "title": "WF:reject - ACS_OL 1216-1825 - Communication",
+      "rejectMscId": "ol-2026-05314k",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "ol-2026-05316f"
+    }
+  },
+  "jo": {
+    "account2": {
+      "mscId": "jo-2026-029699",
+      "title": "Test Ingestion - ACS_JO 1216-0517 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "jo-2026-02971e",
+      "title": "WF:reject - ACS_JO 1216-1824 - Article",
+      "rejectMscId": "jo-2026-02970p",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "jo-2026-02972x"
+    }
+  },
+  "jf": {
+    "account2": {
+      "mscId": "jf-2026-18017t",
+      "title": "Test Ingestion - ACS_JF 1216-0517 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "jf-2026-18019b",
+      "title": "WF:reject - ACS_JF 1216-1822 - Article",
+      "rejectMscId": "jf-2026-18018f",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "jf-2026-18020g"
+    }
+  },
+  "ja": {
+    "account2": {
+      "mscId": "ja-2026-25642p",
+      "title": "Test Ingestion - ACS_JA 1216-0513 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "ja-2026-25644x",
+      "title": "WF:reject - ACS_JA 1216-1821 - Article",
+      "rejectMscId": "ja-2026-25643e",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "ja-2026-25645c"
+    }
+  },
+  "es": {
+    "account2": {
+      "mscId": "es-2026-19128j",
+      "title": "Test Ingestion - ACS_ES 1216-0513 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "es-2026-19132r",
+      "title": "WF:reject - ACS_ES 1216-1820 - Article",
+      "rejectMscId": "es-2026-191316",
+      "revisionMscId": "es-2026-19133j",
+      "transferMscId": "es-2026-191298",
+      "acsId": "wf_261121_374148"
+    }
+  },
+  "ea": {
+    "account2": {
+      "mscId": "ea-2026-00595s",
+      "title": "Test Ingestion - ACS_EA 1216-0519 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "ea-2026-00597e",
+      "title": "WF:reject - ACS_EA 1216-1818 - Article",
+      "rejectMscId": "ea-2026-00596p",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "ea-2026-00598x"
+    }
+  },
+  "am": {
+    "account2": {
+      "mscId": "am-2026-25236z",
+      "title": "Test Ingestion - ACS_AM 1216-0513 - Article",
+      "acsId": "in_261203_890847"
+    },
+    "account3": {
+      "mscId": "am-2026-252386",
+      "title": "WF:reject - ACS_AM 1216-1817 - Article",
+      "rejectMscId": "am-2026-25237w",
+      "acsId": "wf_261121_374148",
+      "revisionMscId": "am-2026-25240v"
+    }
+  }
+}

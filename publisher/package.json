@@ -1,0 +1,51 @@
+{
+  "name": "node-starter",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "ENVIRONMENT=dev playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari",
+    "test:report": "playwright show-report playwright-report",
+    "test:dev": "ENVIRONMENT=dev playwright test",
+    "test:staging": "ENVIRONMENT=staging playwright test",
+    "test:prod": "ENVIRONMENT=prod playwright test",
+    "test:preprod": "cross-env ENVIRONMENT=preprod playwright test",
+    "auth:save": "playwright test tests/Authentication/save-auth.spec.ts",
+    "auth:save:prod": "ENVIRONMENT=prod playwright test tests/Authentication/save-auth.spec.ts",
+    "auth:save:preprod": "cross-env ENVIRONMENT=preprod playwright test tests/Authentication/save-auth.spec.ts",
+    "auth:save:stagingthieme": "cross-env ENVIRONMENT=stagingthieme playwright test tests/Authentication/save-auth.spec.ts",
+    "auth:save:devtampere": "cross-env ENVIRONMENT=devtampere playwright test tests/Authentication/save-auth.spec.ts",
+    "il:devtampere": "cross-env CI=true ENVIRONMENT=devtampere playwright test tests/invoiceList.spec.ts --workers=4",
+    "col440:seq": "cross-env ENVIRONMENT=preprod playwright test tests/tools/thiemeSequentialInvoicing/thiemeSequentialInvoiceNumbers.spec.ts --workers=1",
+    "col440:rule9": "cross-env ENVIRONMENT=stagingthieme playwright test tests/tools/thiemeSequentialInvoicing/thiemeCrossPublisherIsolation.spec.ts --workers=1",
+    "build": "tsc --noEmit",
+    "allure:generate": "npx allure-commandline generate allure-results -o allure-report --clean",
+    "allure:open": "npx allure-commandline open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.7.2",
+    "@types/xlsx": "^0.0.35",
+    "allure-commandline": "^2.32.0",
+    "allure-playwright": "^3.0.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "pdf-parse": "^2.4.5",
+    "playwright-slack-report": "^1.1.110",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@types/ssh2-sftp-client": "^9.0.6",
+    "autoskills": "^0.3.2",
+    "playwright": "^1.58.2",
+    "ssh2-sftp-client": "^12.0.1",
+    "xlsx": "^0.18.5"
+  }
+}

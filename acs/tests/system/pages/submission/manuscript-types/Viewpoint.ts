@@ -1,0 +1,69 @@
+import { Page } from '@playwright/test';
+import AuthorInformation from '../sections/AuthorInformation';
+import { FileUpload } from '../sections/FileUpload';
+import { ManuscriptInfo } from '../sections/ManuscriptInfo';
+import { FundingInfo } from '../sections/FundingInfo';
+import { DetailsComments } from '../sections/DetailsComments';
+import { TermsAndConditions } from '../sections/TermsAndConditions';
+import { BaseManuscript } from './BaseManuscript';
+import { ManuscriptType } from '../ManuscriptType';
+
+export default class Viewpoint extends BaseManuscript {
+  private _viewpointRegistry?: Map<string, { class: any; instance?: any }>;
+
+  constructor(page: Page) {
+    super(page);
+  }
+
+  /**
+   * Override to add Viewpoint-specific sections to the registry
+   */
+  protected get sectionRegistry() {
+    if (!this._viewpointRegistry) {
+      this._viewpointRegistry = new Map([
+        ['manuscriptType', { class: ManuscriptType }],
+        ['fileUpload', { class: FileUpload }],
+        ['manuscriptInfo', { class: ManuscriptInfo }],
+        ['authorInfo', { class: AuthorInformation }],
+        ['fundingInfo', { class: FundingInfo }],
+        ['detailsComments', { class: DetailsComments }],
+        ['termsAndConditions', { class: TermsAndConditions }],
+      ]);
+    }
+    return this._viewpointRegistry;
+  }
+
+  get fileUpload(): FileUpload {
+    return this.initializeSection<FileUpload>('fileUpload');
+  }
+
+  get manuscriptInfo(): ManuscriptInfo {
+    return this.initializeSection<ManuscriptInfo>('manuscriptInfo');
+  }
+
+  get authorInfo(): AuthorInformation {
+    return this.initializeSection<AuthorInformation>('authorInfo');
+  }
+
+  get fundingInfo(): FundingInfo {
+    return this.initializeSection<FundingInfo>('fundingInfo');
+  }
+
+  get detailsComments(): DetailsComments {
+    return this.initializeSection<DetailsComments>('detailsComments');
+  }
+
+  get termsAndConditions(): TermsAndConditions {
+    return this.initializeSection<TermsAndConditions>('termsAndConditions');
+  }
+
+  /**
+   * Reset all section instances
+   */
+  reset(): void {
+    this.resetSections();
+    this._viewpointRegistry = undefined;
+  }
+}
+
+export { Viewpoint };

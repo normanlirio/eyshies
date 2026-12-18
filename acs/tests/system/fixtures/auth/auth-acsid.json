@@ -1,0 +1,29 @@
+{
+  "accounts": [
+    {
+      "acsId": "base_261202_1452",
+      "email": "base_261202_1452@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "base_261202_2036",
+      "email": "base_261202_2036@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "base_261203_6374",
+      "email": "base_261203_6374@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "base_261203_6116",
+      "email": "base_261203_6116@chronoshub-qa.invalid",
+      "used": false
+    },
+    {
+      "acsId": "base_261203_6127",
+      "email": "base_261203_6127@chronoshub-qa.invalid",
+      "used": false
+    }
+  ]
+}

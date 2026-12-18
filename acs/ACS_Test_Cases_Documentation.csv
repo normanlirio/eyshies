@@ -1,0 +1,144 @@
+Test Case ID,Module,Test Suite,Test Scenario,Test Type,Priority,File Path,Execution Mode,Status
+TC_001,Authentication,Login,User should be able to login successfully,Functional,High,tests/system/specs/auth/login.spec.ts,Standard,Active
+TC_002,ACS Applied Materials & Interfaces,ACS AM,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-am.spec.ts,Serial,Active
+TC_003,ACS Applied Materials & Interfaces,ACS AM,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-am.spec.ts,Serial,Active
+TC_004,ACS Applied Materials & Interfaces,ACS AM,should have the correct sections when selecting PROPOSAL,Validation,Medium,tests/system/specs/authenticated/acs-am.spec.ts,Serial,Active
+TC_005,Environmental Science & Technology,ACS ES,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_006,Environmental Science & Technology,ACS ES,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_007,Environmental Science & Technology,ACS ES,should have the correct sections when selecting CORRESPONDENCE_REBUTTAL,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_008,Environmental Science & Technology,ACS ES,should have the correct sections when selecting EDITORIAL,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_009,Environmental Science & Technology,ACS ES,should have the correct sections when selecting FEATURE,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_010,Environmental Science & Technology,ACS ES,should have the correct sections when selecting LETTER_TO_EDITOR,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_011,Environmental Science & Technology,ACS ES,should have the correct sections when selecting PERSPECTIVE,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_012,Environmental Science & Technology,ACS ES,should have the correct sections when selecting POLICY_ANALYSIS,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_013,Environmental Science & Technology,ACS ES,should have the correct sections when selecting REVIEW,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_014,Environmental Science & Technology,ACS ES,should have the correct sections when selecting SPOTLIGHT,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_015,Environmental Science & Technology,ACS ES,should have the correct sections when selecting VIEWPOINT,Validation,Medium,tests/system/specs/authenticated/acs-es.spec.ts,Serial,Active
+TC_016,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_017,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_018,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting CORRESPONDENCE_REBUTTAL,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_019,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting PERSPECTIVE,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_020,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting REVIEW,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_021,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting SPECIAL_ISSUE_PREFACE,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_022,Journal of Agricultural and Food Chemistry,ACS JF,should have the correct sections when selecting VIEWPOINT,Validation,Medium,tests/system/specs/authenticated/acs-jf.spec.ts,Serial,Active
+TC_023,Journal of Organic Chemistry,ACS JO,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-jo.spec.ts,Serial,Active
+TC_024,Journal of Organic Chemistry,ACS JO,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-jo.spec.ts,Serial,Active
+TC_025,Journal of Organic Chemistry,ACS JO,should have the correct sections when selecting NOTE,Validation,Medium,tests/system/specs/authenticated/acs-jo.spec.ts,Serial,Active
+TC_026,Organic Letters,ACS OL,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-ol.spec.ts,Serial,Active
+TC_027,Organic Letters,ACS OL,should have the correct sections when selecting COMMUNICATION,Validation,Medium,tests/system/specs/authenticated/acs-ol.spec.ts,Serial,Active
+TC_028,Journal of the American Chemical Society,ACS JA,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-ja.spec.ts,Serial,Active
+TC_029,Journal of the American Chemical Society,ACS JA,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-ja.spec.ts,Serial,Active
+TC_030,Journal of the American Chemical Society,ACS JA,should have the correct sections when selecting COMMUNICATION,Validation,Medium,tests/system/specs/authenticated/acs-ja.spec.ts,Serial,Active
+TC_031,Journal of the American Chemical Society,ACS JA,should have the correct sections when selecting PROPOSAL,Validation,Medium,tests/system/specs/authenticated/acs-ja.spec.ts,Serial,Active
+TC_032,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting ADDITIONS_AND_CORRECTIONS,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_033,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting ARTICLE,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_034,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting COMMENT,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_035,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting LETTER,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_036,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting PERSPECTIVE,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_037,ACS Sustainable Chemistry & Engineering,ACS SE,should have the correct sections when selecting REVIEW,Validation,Medium,tests/system/specs/authenticated/acs-se.spec.ts,Serial,Active
+TC_038,Submission,Submissions Workflow,should be able to save a submission with manuscript title only,Functional,High,tests/system/specs/authenticated/submission.spec.ts,Serial,Active
+TC_039,Submission,Submissions Workflow,should be able to add me as an author from Author Information step,Functional,High,tests/system/specs/authenticated/submission.spec.ts,Serial,Active
+TC_040,Manuscript Management,Home - Manuscript Table,should be able to search a submission,Functional,Medium,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Active
+TC_041,Manuscript Management,Home - Manuscript Table,should be able to validate Submitting Agent email and primary affiliation,Functional,Medium,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Active
+TC_042,Manuscript Management,Home - Manuscript Table,should be able to open view decision modal,Functional,Medium,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Skipped
+TC_043,Manuscript Management,Home - Manuscript Table,should be able to continue submission,Functional,High,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Active
+TC_044,Manuscript Management,Home - Manuscript Table,should be able to delete a manuscript,Functional,High,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Active
+TC_045,Manuscript Management,Manuscript Table - Column Count,should validate awaiting submission count when creating and deleting,Functional,Medium,tests/system/specs/authenticated/manuscript-table.spec.ts,Serial,Active
+TC_046,Authentication,Logout,should end the session and show the signed-out home page after logging out as author,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_047,Authentication,Logout,should redirect to the login form after clicking Log In on /app/home as author,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_048,Authentication,Logout,should redirect to the login form after registering a new account as author,Functional,Medium,tests/system/specs/auth/logout.spec.ts,Serial,Skipped
+TC_049,Authentication,Logout,should not allow access to /app/dashboard after logging out as author,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_050,Authentication,Logout,should not allow access to /app/submission?journal=acs-es after logging out as author,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_051,Authentication,Logout,should end the session and show the signed-out home page after logging out as reviewer,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_052,Authentication,Logout,should redirect to the login form after clicking Log In on /app/home as reviewer,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_053,Authentication,Logout,should redirect to the login form after registering a new account as reviewer,Functional,Medium,tests/system/specs/auth/logout.spec.ts,Serial,Skipped
+TC_054,Authentication,Logout,should not allow access to /app/dashboard after logging out as reviewer,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_055,Authentication,Logout,should not allow access to /app/submission?journal=acs-es after logging out as reviewer,Functional,High,tests/system/specs/auth/logout.spec.ts,Serial,Active
+TC_056,Submission,File Upload,should upload a cover letter,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_057,Submission,File Upload,should add a single file under Other Files,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_058,Submission,File Upload,should add multiple files under Other Files,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_059,Submission,File Upload,should replace an uploaded manuscript file with a different one,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_060,Submission,File Upload,should remove a deleted Other file from the list,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_061,Submission,File Upload,should reject an invalid file extension for Manuscript File,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_062,Submission,File Upload,should reject an invalid file extension for Cover Letter,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_063,Submission,File Upload,should offer every designation for an Other file,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_064,Submission,File Upload,should set a designation on an Other file,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_065,Submission,File Upload,should block Review Submission while an Other file has no designation,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_066,Submission,File Upload,should append to the list when files are added in separate rounds,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_067,Submission,File Upload,should ignore an Other file that is already in the list,Validation,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_068,Submission,File Upload,should reject an Other file whose name is already used by the Cover Letter,Validation,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_069,Submission,File Upload,should empty the list when every Other file is deleted,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_070,Submission,File Upload,should block Review Submission after deleting the Manuscript File,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_071,Submission,File Upload,should block Review Submission after deleting the Cover Letter,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_072,Submission,File Upload,should pre-populate Manuscript Information from the uploaded manuscript,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_073,Submission,File Upload,should pre-populate Author Information and affiliations from the uploaded manuscript,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_074,Submission,File Upload,should pre-populate Funding Information from the uploaded manuscript,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_075,Submission,Author Information,should display required field error messages when saving an empty author form,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_076,Submission,Author Information,should display an error when a duplicate email is used for a second author,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_077,Submission,Author Information,should validate the affiliation modal for required fields and duplicates,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_078,Submission,Author Information,should show the fallback notice for an unknown organization,Validation,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_079,Submission,Author Information,should reject a Department longer than 300 characters,Validation,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_080,Submission,Author Information,should keep a saved affiliation Department within the viewport for a 300-character name,Functional,Low,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_081,Submission,Author Information,should prepopulate and disable location fields after selecting an organization,Functional,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_082,Submission,Author Information,should set a new primary affiliation via the Set Primary link,Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_083,Submission,Author Information,should set a new primary affiliation by dragging it to the top of the list,Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_084,Submission,Author Information,should delete an affiliation,Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_085,Submission,Author Information,should list organizations matching the typed query in the typeahead,Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_086,Submission,Author Information,should be able to edit and delete an author,Functional,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_087,Submission,Author Information,should be able to edit an author that was pre-populated by the extractor,Functional,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_088,Submission,Author Information,should verify user can add multiple authors,Functional,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_089,Submission,Author Information,"should add the logged-in user as an author via ""Add Me as Author""",Functional,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_090,Submission,Author Information,should return HTTP 400 from the user-search endpoint when a new email is entered,Validation,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_091,Submission,Author Information,should auto-fill First and Last name when an existing author email is entered,Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Skipped
+TC_092,Submission,Author Information,should display an error message when entering an invalid email format,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_093,Submission,Author Information,should disable the Corresponding Author checkbox when a corresponding author already exists,Validation,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_094,Submission,Author Information,"should hide the ""at least one Corresponding Author"" message once one is added",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_095,Submission,Author Information,should display an error on First and Last name when entering invalid characters,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_096,Submission,Author Information,should display the exact OFAC sanctions message for a .kp author email,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_097,Submission,Author Information,should block every North Korea (.kp) email domain variant,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_098,Submission,Author Information,"should not block look-alike domains that merely contain ""kp""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_099,Submission,Author Information,should prevent saving an author whose email is a .kp domain,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_100,Submission,Author Information,should block a .kp email when the author is a Corresponding Author,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_101,Submission,Author Information,should block a .kp email on a self-added author (submitter profile),Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Skipped
+TC_102,Submission,Author Information,should block a .kp email pre-populated by the AI extractor,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_103,Submission,Author Information,should re-fire the OFAC block when an existing author email is edited to a .kp domain,Validation,High,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_104,Submission,Affiliation,"should prepopulate a disabled Zip/Postal Code for ""Dr Ernst Kole""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_105,Submission,Affiliation,"should prepopulate a disabled Zip/Postal Code for ""Glas Trosch Holding AG""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_106,Submission,Affiliation,"should prepopulate a disabled Zip/Postal Code for ""Doctor A A Mirza""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_107,Submission,Affiliation,"should prepopulate a disabled Zip/Postal Code for ""ESS Ecology""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_108,Submission,Affiliation,"should leave the Zip/Postal Code empty and editable for ""US Army Europe Headquarters""",Functional,Medium,tests/regression/specs/author-information/authorinfo.regression.spec.ts,Standard,Active
+TC_109,Submission,File Upload,should pre-populate every section from a manuscript that declares all the details,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_110,Submission,File Upload,should leave every section the manuscript does not declare empty,Validation,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_111,Submission,File Upload,should re-populate the form when a re-upload overrides the existing data,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_112,Submission,File Upload,should keep the existing form data when a re-upload is file-only,Functional,High,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_113,Submission,File Upload,should reject an Other file whose name is already used by the Manuscript File,Validation,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_114,Submission,File Upload,should change a designation that was already set,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_115,Submission,File Upload,should reorder Other Files by dragging one above another,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_116,Submission,File Upload,should not flag Other Files when none were added,Functional,Medium,tests/regression/specs/file-upload/fileupload.regression.spec.ts,Standard,Active
+TC_117,Submission,Details and Comments,should show Open Access Publication Charge Payment only when Open Access Mandates is answered Yes,Functional,High,tests/regression/specs/details-comments/detailscomments.regression.spec.ts,Standard,Active
+TC_118,Submission,Details and Comments,should show Previous Submission Details only when Previous Submission to This Journal is answered Yes,Functional,High,tests/regression/specs/details-comments/detailscomments.regression.spec.ts,Standard,Active
+TC_119,Submission,Details and Comments,should block Review Submission while the required questions are unanswered,Validation,High,tests/regression/specs/details-comments/detailscomments.regression.spec.ts,Standard,Active
+TC_120,Submission,Funding Information,should reach Review Submission with the Funding Information left empty,Functional,High,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_121,Submission,Funding Information,should add multiple funders with their grant IDs,Functional,High,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_122,Submission,Funding Information,should reject a grant ID repeated on a second row for the same funder,Validation,High,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_123,Submission,Funding Information,should accept a funder with no grant ID,Functional,Medium,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_124,Submission,Funding Information,"should add a new funding row from ""Add Funder and Grant ID""",Functional,Medium,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_125,Submission,Funding Information,should delete a funding row,Functional,Medium,tests/regression/specs/funding-information/fundinginfo.regression.spec.ts,Standard,Active
+TC_126,Submission,Reviewer Suggestions,should verify adding multiple preferred reviewers,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Serial,Active
+TC_127,Submission,Reviewer Suggestions,should verify adding multiple non-preferred reviewers,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Serial,Active
+TC_128,Submission,Reviewer Suggestions,should verify preferred and non-preferred reviewers are saved to their correct sections,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Serial,Active
+TC_129,Submission,Reviewer Suggestions,should require an email and both names before a reviewer can be saved,Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_130,Submission,Reviewer Suggestions,should reject an email that is not a valid address,Validation,Medium,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_131,Submission,Reviewer Suggestions,should reject a name that contains special characters,Validation,Medium,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_132,Submission,Reviewer Suggestions,should auto-fill the reviewer name from a known email,Functional,Medium,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_133,Submission,Reviewer Suggestions,should reject an email already used in the same reviewer list,Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_134,Submission,Reviewer Suggestions,should reject an email already used in the other reviewer list,Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_135,Submission,Reviewer Suggestions,should reject an email already used by another reviewer when editing,Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_136,Submission,Reviewer Suggestions,"should reject a duplicate email that differs only in capitalisation, in the same list",Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_137,Submission,Reviewer Suggestions,"should reject a duplicate email that differs only in capitalisation, in the other list",Validation,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_138,Submission,Reviewer Suggestions,should discard a new reviewer when Cancel is clicked,Functional,Medium,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_139,Submission,Reviewer Suggestions,should update a saved reviewer from the edit form,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_140,Submission,Reviewer Suggestions,should remove a saved reviewer when Delete is clicked,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_141,Submission,Reviewer Suggestions,should reject a non-preferred Reason longer than 100 characters,Validation,Medium,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_142,Submission,Reviewer Suggestions,should accept a preferred Reason longer than 100 characters,Functional,Low,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active
+TC_143,Submission,Reviewer Suggestions,should keep saved reviewers after the draft is reloaded,Functional,High,tests/system/specs/authenticated/sections/article/reviewer-suggestions.spec.ts,Standard,Active

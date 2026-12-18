@@ -1,0 +1,224 @@
+name: "ACS Full Submissions Tests"
+
+on:
+  schedule:
+    - cron: "0 5 * * 1-5" # 5 AM UTC Mon-Fri — same time as ACS Tests
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment to run tests on"
+        required: false
+        default: "staging"
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+
+jobs:
+  setup-auth:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Run auth setup
+        run: npx playwright test --project=setup-auth
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: auth-state-fs
+          path: acs/tests/system/fixtures/auth/
+          retention-days: 1
+
+  setup-data:
+    needs: setup-auth
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: auth-state-fs
+          path: acs/tests/system/fixtures/auth/
+
+      - name: Run test data setup
+        run: npx playwright test --project=setup-data
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          CI: true
+
+      - name: Upload Test Data
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-data-fs
+          path: acs/tests/system/fixtures/data/
+          retention-days: 1
+
+  full-submissions:
+    needs: [setup-auth, setup-data]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: auth-state-fs
+          path: acs/tests/system/fixtures/auth/
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: test-data-fs
+          path: acs/tests/system/fixtures/data/
+
+      - name: Verify auth files
+        run: |
+          ls -la tests/system/fixtures/auth/
+          if [ ! -f "tests/system/fixtures/auth/auth-account2.json" ]; then
+            echo "ERROR: auth-account2.json not found"
+            exit 1
+          fi
+          if [ ! -s "tests/system/fixtures/auth/auth-account2.json" ]; then
+            echo "ERROR: auth-account2.json is empty"
+            exit 1
+          fi
+          echo "Auth files verified"
+
+      - name: Run full submissions
+        run: npx playwright test --project=full-submissions --reporter=list,blob
+        env:
+          ENV: ${{ github.event.inputs.env || 'staging' }}
+          ACS: ${{ secrets.ACS_ID }}
+          PW: ${{ secrets.ACS_PW }}
+          CI: true
+
+      - name: Upload Manuscript Storage
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: manuscript-storage
+          path: acs/tests/system/fixtures/data/manuscript-storage.json
+          retention-days: 1
+          if-no-files-found: warn
+
+      - name: Upload Blob Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-full-submissions
+          path: acs/blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload Videos
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: videos-full-submissions
+          path: acs/test-results/**/*.webm
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-full-submissions
+          path: acs/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

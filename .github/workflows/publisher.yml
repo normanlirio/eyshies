@@ -1,0 +1,697 @@
+name: Publisher Tests
+
+on:
+  # NOTE: no `push` trigger — the suite intentionally does NOT auto-run on merges/pushes.
+  # It runs on the Mon–Fri schedule below, or manually from the Actions tab.
+
+  # ── Scheduled run — Monday–Friday at 11:00 AM PHT. GitHub cron is UTC, no DST,
+  #    so the entry stays pinned to its Philippine-Time (UTC+8) slot year-round.
+  #    11:00 AM PHT = 03:00 UTC same day → cron "0 3 * * 1-5".
+  #
+  #    An earlier 06:00 AM A/B run was tested and removed: it confirmed the morning
+  #    failures were environment downtime on the Demo/Karger/institution envs (all
+  #    failures were pure request timeouts — no 5xx, no connection-refused; the API
+  #    was unresponsive even at 120s), isolated to the ~6 AM window. 11:00 AM is clear.
+  schedule:
+    - cron: "0 3 * * 1-5"    # 11:00 AM PHT
+
+  # Allow manual runs from the GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      full_artifacts:
+        description: "Upload test results (videos + traces) for ALL jobs, not just failures"
+        type: boolean
+        default: false
+
+# ── Cancel any in-progress run on the same branch when a new one is triggered ──
+# Scheduled runs are never cancelled (each gets its own group via run_id).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
+jobs:
+  # ════════════════════════════════════════════════════════════════════════════
+  # DEV-TAMPERE LOGIN — must happen BEFORE the dev jobs log in.
+  # dev-karger and dev-tampere share one backend and one test account, and the platform
+  # scopes the session-based pages (Article Report agreement list, /publication/<id>) by
+  # the account's LAST login. A dev-tampere login landing after the dev jobs' logins
+  # switches those dev sessions to Tampere data for the rest of the run (AR IA tests and
+  # AA detail-page tests failed on dev this way). Logging dev-tampere in here, ahead of
+  # run-tests, makes the dev logins the last ones.
+  # ════════════════════════════════════════════════════════════════════════════
+  auth-devtampere:
+    name: "[DEVTAMPERE] Login first"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: publisher
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: publisher/package-lock.json
+      - run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Create .env from secrets
+        run: |
+          cat <<EOF > .env
+          ENVIRONMENT=devtampere
+
+          DEVTAMPERE_BASE_URL=${{ secrets.DEVTAMPERE_BASE_URL }}
+          DEVTAMPERE_HEADLESS=true
+          DEVTAMPERE_TIMEOUT=30000
+          DEVTAMPERE_SLOW_MO=0
+          DEVTAMPERE_TRACE=on-first-retry
+          DEVTAMPERE_APP_USERNAME=${{ secrets.DEVTAMPERE_APP_USERNAME }}
+          DEVTAMPERE_APP_PASSWORD=${{ secrets.DEVTAMPERE_APP_PASSWORD }}
+          DEVTAMPERE_BROWSER=chromium
+          DEVTAMPERE_VIEWPORT_WIDTH=1920
+          DEVTAMPERE_VIEWPORT_HEIGHT=1080
+          DEVTAMPERE_API_BASE_URL=${{ secrets.DEVTAMPERE_API_BASE_URL }}
+          DEVTAMPERE_API_KEY=${{ secrets.DEVTAMPERE_API_KEY }}
+          DEVTAMPERE_API_PROFILE_ID=${{ secrets.DEVTAMPERE_API_PROFILE_ID }}
+          DEVTAMPERE_API_USER_ID=${{ secrets.DEVTAMPERE_API_USER_ID }}
+          DEVTAMPERE_DATE_FORMAT=MM/DD/YYYY
+          EOF
+
+      - name: Save auth state (devtampere)
+        run: npx playwright test tests/Authentication/save-auth.spec.ts --project=chromium --reporter=list
+        env:
+          CI: true
+          ENVIRONMENT: devtampere
+
+      - name: Upload auth state (devtampere)
+        uses: actions/upload-artifact@v5
+        with:
+          name: auth-state-devtampere-${{ github.run_number }}
+          path: publisher/.auth/state.json
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # TESTS — Invoice List × 4 envs + AM/AA/AR × 3 envs (institution held) = 13 parallel jobs.
+  # Each job logs in fresh for its environment (in-job, to avoid stale-token 401s),
+  # runs its spec file, and uploads per-job stats + reports as artifacts.
+  # Exception: dev-tampere reuses the login from auth-devtampere (see that job).
+  # ════════════════════════════════════════════════════════════════════════════
+  run-tests:
+    name: "[${{ matrix.env.label }}] ${{ matrix.suite.label }}"
+    runs-on: ubuntu-latest
+    needs: auth-devtampere
+    # Still run when the dev-tampere login failed; that job then logs in itself (fallback below).
+    if: ${{ !cancelled() }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: publisher
+    strategy:
+      fail-fast: false   # all jobs run regardless of individual failures
+      matrix:
+        # Invoice List runs on all 4 environments; AM/AA/AR run on staging+dev+preprod only.
+        # devtampere (institution) is held for AM/AA/AR until those suites are made
+        # customer-aware for institution (see excludes below) → 4 + 3×3 = 13 jobs.
+        env:
+          - { label: STAGING, id: staging, ENVIRONMENT: staging }
+          - { label: DEV, id: dev, ENVIRONMENT: dev }
+          - { label: PREPROD, id: preprod, ENVIRONMENT: preprod }
+          - { label: DEVTAMPERE, id: devtampere, ENVIRONMENT: devtampere }
+        suite:
+          - { label: Agreement Manager,   id: agreement-manager,      file: tests/AgreementManager.spec.ts, grep: Agreement Manager Tests   }
+          - { label: Article List,        id: article-list,       file: tests/allArticle.spec.ts,        grep: Article List Tests         }
+          - { label: Article Report,      id: article-report, file: tests/articleReport.spec.ts,     grep: Article Report Tests      }
+          - { label: Invoice List,        id: invoice-list,   file: tests/invoiceList.spec.ts,       grep: Invoice List Tests        }
+        exclude:
+          # Hold institution (devtampere) for AM/AA/AR — not yet customer-aware for institution.
+          - { env: { label: DEVTAMPERE, id: devtampere, ENVIRONMENT: devtampere }, suite: { label: Agreement Manager,   id: agreement-manager,      file: tests/AgreementManager.spec.ts, grep: Agreement Manager Tests   } }
+          - { env: { label: DEVTAMPERE, id: devtampere, ENVIRONMENT: devtampere }, suite: { label: Article List,        id: article-list,       file: tests/allArticle.spec.ts,        grep: Article List Tests         } }
+          - { env: { label: DEVTAMPERE, id: devtampere, ENVIRONMENT: devtampere }, suite: { label: Article Report,      id: article-report, file: tests/articleReport.spec.ts,     grep: Article Report Tests      } }
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: publisher/package-lock.json
+      - run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Create .env from secrets
+        run: |
+          cat <<EOF > .env
+          ENVIRONMENT=${{ matrix.env.ENVIRONMENT }}
+
+          STAGING_BASE_URL=${{ secrets.STAGING_BASE_URL }}
+          STAGING_HEADLESS=true
+          STAGING_TIMEOUT=30000
+          STAGING_SLOW_MO=0
+          STAGING_TRACE=on-first-retry
+          STAGING_APP_USERNAME=${{ secrets.STAGING_APP_USERNAME }}
+          STAGING_APP_PASSWORD=${{ secrets.STAGING_APP_PASSWORD }}
+          STAGING_BROWSER=chromium
+          STAGING_VIEWPORT_WIDTH=1920
+          STAGING_VIEWPORT_HEIGHT=1080
+          STAGING_API_BASE_URL=${{ secrets.STAGING_API_BASE_URL }}
+          STAGING_API_KEY=${{ secrets.STAGING_API_KEY }}
+          STAGING_API_PROFILE_ID=${{ secrets.STAGING_API_PROFILE_ID }}
+          STAGING_API_USER_ID=${{ secrets.STAGING_API_USER_ID }}
+          STAGING_DATE_FORMAT=DD/MM/YYYY
+          STAGING_SFTP_ADDRESS=${{ secrets.STAGING_SFTP_ADDRESS }}
+          STAGING_SFTP_USERNAME=${{ secrets.STAGING_SFTP_USERNAME }}
+          STAGING_SFTP_PASSWORD=${{ secrets.STAGING_SFTP_PASSWORD }}
+          STAGING_SFTP_REMOTE_PATH=${{ secrets.STAGING_SFTP_REMOTE_PATH }}
+
+          DEV_BASE_URL=${{ secrets.DEV_BASE_URL }}
+          DEV_HEADLESS=true
+          DEV_TIMEOUT=30000
+          DEV_SLOW_MO=0
+          DEV_TRACE=on-first-retry
+          DEV_APP_USERNAME=${{ secrets.DEV_APP_USERNAME }}
+          DEV_APP_PASSWORD=${{ secrets.DEV_APP_PASSWORD }}
+          DEV_BROWSER=chromium
+          DEV_VIEWPORT_WIDTH=1920
+          DEV_VIEWPORT_HEIGHT=1080
+          DEV_API_BASE_URL=${{ secrets.DEV_API_BASE_URL }}
+          DEV_API_KEY=${{ secrets.DEV_API_KEY }}
+          DEV_API_PROFILE_ID=${{ secrets.DEV_API_PROFILE_ID }}
+          DEV_API_USER_ID=${{ secrets.DEV_API_USER_ID }}
+          DEV_DATE_FORMAT=MM/DD/YYYY
+          DEV_SFTP_ADDRESS=${{ secrets.DEV_SFTP_ADDRESS }}
+          DEV_SFTP_USERNAME=${{ secrets.DEV_SFTP_USERNAME }}
+          DEV_SFTP_PASSWORD=${{ secrets.DEV_SFTP_PASSWORD }}
+          DEV_SFTP_REMOTE_PATH=${{ secrets.DEV_SFTP_REMOTE_PATH }}
+
+          PREPROD_BASE_URL=${{ secrets.PREPROD_BASE_URL }}
+          PREPROD_HEADLESS=true
+          PREPROD_TIMEOUT=30000
+          PREPROD_SLOW_MO=0
+          PREPROD_TRACE=on-first-retry
+          PREPROD_APP_USERNAME=${{ secrets.PREPROD_APP_USERNAME }}
+          PREPROD_APP_PASSWORD=${{ secrets.PREPROD_APP_PASSWORD }}
+          PREPROD_BROWSER=chromium
+          PREPROD_VIEWPORT_WIDTH=1920
+          PREPROD_VIEWPORT_HEIGHT=1080
+          PREPROD_API_BASE_URL=${{ secrets.PREPROD_API_BASE_URL }}
+          PREPROD_API_KEY=${{ secrets.PREPROD_API_KEY }}
+          PREPROD_API_PROFILE_ID=${{ secrets.PREPROD_API_PROFILE_ID }}
+          PREPROD_API_USER_ID=${{ secrets.PREPROD_API_USER_ID }}
+          PREPROD_DATE_FORMAT=DD/MM/YYYY
+
+          DEVTAMPERE_BASE_URL=${{ secrets.DEVTAMPERE_BASE_URL }}
+          DEVTAMPERE_HEADLESS=true
+          DEVTAMPERE_TIMEOUT=30000
+          DEVTAMPERE_SLOW_MO=0
+          DEVTAMPERE_TRACE=on-first-retry
+          DEVTAMPERE_APP_USERNAME=${{ secrets.DEVTAMPERE_APP_USERNAME }}
+          DEVTAMPERE_APP_PASSWORD=${{ secrets.DEVTAMPERE_APP_PASSWORD }}
+          DEVTAMPERE_BROWSER=chromium
+          DEVTAMPERE_VIEWPORT_WIDTH=1920
+          DEVTAMPERE_VIEWPORT_HEIGHT=1080
+          DEVTAMPERE_API_BASE_URL=${{ secrets.DEVTAMPERE_API_BASE_URL }}
+          DEVTAMPERE_API_KEY=${{ secrets.DEVTAMPERE_API_KEY }}
+          DEVTAMPERE_API_PROFILE_ID=${{ secrets.DEVTAMPERE_API_PROFILE_ID }}
+          DEVTAMPERE_API_USER_ID=${{ secrets.DEVTAMPERE_API_USER_ID }}
+          DEVTAMPERE_DATE_FORMAT=MM/DD/YYYY
+          EOF
+
+      # Log in fresh in THIS job, right before the suite runs. Previously auth was
+      # saved once in an upstream job and downloaded here as an artifact — but the
+      # session token (platform_token) could go stale in the CI queue gap between
+      # that job and this one, causing whole suites to 401 (data fetch → 401 → 0 passes).
+      # Saving auth in-job guarantees a fresh token seconds before the tests run.
+      # dev-tampere must NOT log in again here: a login after the dev jobs' logins would
+      # switch their sessions to Tampere data (see auth-devtampere).
+      - name: Download dev-tampere auth state (logged in before run-tests)
+        if: matrix.env.id == 'devtampere'
+        id: tampere_auth
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: auth-state-devtampere-${{ github.run_number }}
+          path: publisher/.auth
+
+      - name: Save fresh auth state (${{ matrix.env.id }})
+        if: matrix.env.id != 'devtampere' || steps.tampere_auth.outcome != 'success'
+        # --reporter=list so this step does NOT write results.json/blob — otherwise, if the
+        # suite run below is killed (e.g. 60-min job timeout) before writing its own results.json,
+        # this step's leftover gets uploaded and misreported as "1 passed (save authentication state)".
+        run: npx playwright test tests/Authentication/save-auth.spec.ts --project=chromium --reporter=list
+        env:
+          CI: true
+          ENVIRONMENT: ${{ matrix.env.ENVIRONMENT }}
+
+      # Health-check is DEV-only — staging is a stable environment.
+      # Abort early rather than waste the 60-min timeout on an unreachable host.
+      - name: Health check — verify DEV is accessible
+        if: matrix.env.id == 'dev'
+        run: |
+          for i in 1 2 3; do
+            if curl --max-time 15 -sf "${{ secrets.DEV_BASE_URL }}" > /dev/null 2>&1; then
+              echo "✅ DEV environment is accessible"
+              exit 0
+            fi
+            echo "⏳ Attempt $i/3 — DEV not responding, retrying in 15s..."
+            sleep 15
+          done
+          echo "❌ DEV environment not accessible after 3 attempts — aborting"
+          exit 1
+
+      - name: Run ${{ matrix.suite.label }} [${{ matrix.env.label }}]
+        id: run_tests
+        run: npx playwright test ${{ matrix.suite.file }} --project=chromium --grep "${{ matrix.suite.grep }}"
+        env:
+          CI: true
+          ENVIRONMENT: ${{ matrix.env.ENVIRONMENT }}
+          BLOB_OUTPUT_FILE: blob-report/report-${{ matrix.suite.id }}-${{ matrix.env.id }}.zip
+
+      # Write a small JSON file with pass/fail counts.
+      # File name is unique per matrix combination so all 10 can be merged by the
+      # notify job without collisions (merge-multiple: true flattens directories).
+      - name: Write stats file
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -f "publisher/results.json" ]; then
+            node -e "
+              const r = require('./publisher/results.json');
+              const s = r.stats;
+              const fs = require('fs');
+              fs.writeFileSync(
+                'stats-${{ matrix.suite.id }}-${{ matrix.env.id }}.json',
+                JSON.stringify({
+                  suite:   '${{ matrix.suite.label }}',
+                  env:     '${{ matrix.env.label }}',
+                  passed:  s.expected   || 0,
+                  failed:  s.unexpected || 0,
+                  skipped: s.skipped    || 0,
+                  flaky:   s.flaky      || 0
+                })
+              );
+            "
+          else
+            # No results.json (job failed/aborted before writing it). Emit a valid
+            # zeroed stats file. NOTE: single quotes in bash are literal, so the inner
+            # double quotes need NO backslash-escaping — escaping them here produced
+            # invalid JSON (literal backslashes) that crashed the Slack consolidation step.
+            echo '{"suite":"${{ matrix.suite.label }}","env":"${{ matrix.env.label }}","passed":0,"failed":0,"skipped":0,"flaky":0}' \
+              > stats-${{ matrix.suite.id }}-${{ matrix.env.id }}.json
+          fi
+
+      - name: Upload stats
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: stats-${{ matrix.suite.id }}-${{ matrix.env.id }}-${{ github.run_number }}
+          path: stats-${{ matrix.suite.id }}-${{ matrix.env.id }}.json
+          retention-days: 1
+
+      # Upload the full Playwright JSON results so the notify-slack job can
+      # build the per-test-case status report (status by @TEST-ID tag) for the
+      # Test_Case_Documentation.xlsx attachment.
+      - name: Rename results.json (so artifacts don't collide on merge)
+        if: always() && hashFiles('publisher/results.json') != ''
+        working-directory: ${{ github.workspace }}
+        run: mv publisher/results.json results-${{ matrix.suite.id }}-${{ matrix.env.id }}.json
+
+      - name: Upload Playwright results.json
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: results-${{ matrix.suite.id }}-${{ matrix.env.id }}-${{ github.run_number }}
+          path: results-${{ matrix.suite.id }}-${{ matrix.env.id }}.json
+          retention-days: 1
+          if-no-files-found: warn
+
+      # Videos are stripped from the blob before merging so the consolidated
+      # HTML report stays small. The full test-results/ dir (videos + traces)
+      # is uploaded as a separate per-job artifact for failure debugging.
+      - name: Strip videos and traces from blob report
+        if: always()
+        run: |
+          python3 -c "
+          import zipfile, os, glob
+          STRIP = ('.webm', '-trace.zip')
+          for zpath in glob.glob('blob-report/*.zip'):
+              tmp = zpath + '.tmp'
+              with zipfile.ZipFile(zpath) as src, zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED) as dst:
+                  for item in src.infolist():
+                      if not any(item.filename.endswith(ext) for ext in STRIP):
+                          dst.writestr(item, src.read(item.filename))
+              os.replace(tmp, zpath)
+              print('Stripped videos+traces from', os.path.basename(zpath))
+          "
+
+      - name: Upload test results (videos + traces)
+        if: always() && (steps.run_tests.outcome == 'failure' || inputs.full_artifacts == true)
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-${{ matrix.suite.id }}-${{ matrix.env.id }}-${{ github.run_number }}
+          path: publisher/test-results/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      # Upload the binary blob report so the dedicated merge-reports job can
+      # combine all 8 matrix outputs into a single consolidated HTML report.
+      - name: Upload blob report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blob-report-${{ matrix.suite.id }}-${{ matrix.env.id }}-${{ github.run_number }}
+          path: publisher/blob-report/
+          retention-days: 1
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # MERGE — Combine all 10 blob reports into ONE consolidated Playwright HTML
+  # report. Produces a single `playwright-report` artifact in the Actions UI.
+  # ════════════════════════════════════════════════════════════════════════════
+  merge-reports:
+    name: "Merge reports → playwright-report"
+    runs-on: ubuntu-latest
+    needs: run-tests
+    if: always()
+    defaults:
+      run:
+        working-directory: publisher
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: publisher/package-lock.json
+      - run: npm ci
+
+      - name: Download all blob reports
+        uses: actions/download-artifact@v5
+        with:
+          pattern: blob-report-*-${{ github.run_number }}
+          path: publisher/all-blob-reports
+          merge-multiple: true
+
+      - name: Merge into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Upload consolidated Playwright report
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: publisher/playwright-report
+          retention-days: 30
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # NOTIFY — Consolidated Slack summary.
+  # Downloads all 10 stats artifacts, merges them into one directory, then
+  # builds a single message with one row per suite showing both environments.
+  # ════════════════════════════════════════════════════════════════════════════
+  notify-slack:
+    name: "Slack Summary"
+    runs-on: ubuntu-latest
+    needs: run-tests
+    if: always()
+    steps:
+      # We need the committed Test_Case_Documentation.xlsx + the merge script.
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install openpyxl
+
+      - name: Download all stats artifacts
+        uses: actions/download-artifact@v5
+        with:
+          pattern: stats-*-${{ github.run_number }}
+          path: stats/
+          merge-multiple: true # flatten into a single directory; file names are unique
+
+      # Download the full Playwright results.json from each matrix job — used by
+      # the merge script to map @TEST-ID tags to Pass/Fail/Flaky cells in the xlsx.
+      - name: Download all Playwright results artifacts
+        uses: actions/download-artifact@v5
+        with:
+          pattern: results-*-${{ github.run_number }}
+          path: results/
+          merge-multiple: true
+
+      # Produce a dated copy of the xlsx with Status columns filled in.
+      - name: Build Test_Case_Documentation_<date>.xlsx
+        id: build_xlsx
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          OUT="Test_Case_Documentation_${DATE}.xlsx"
+          python publisher/scripts/update_test_case_status.py \
+            --xlsx publisher/Test_Case_Documentation.xlsx \
+            --results-dir results/ \
+            --output "$OUT"
+          echo "out_file=$OUT" >> "$GITHUB_OUTPUT"
+          echo "out_date=$DATE" >> "$GITHUB_OUTPUT"
+          ls -la "$OUT"
+
+      - name: Send consolidated Slack message
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+        run: |
+          node -e "
+            const fs    = require('fs');
+            const https = require('https');
+            const path  = require('path');
+
+            // ── Load stats from all 8 downloaded files ──────────────────────
+            // Parse each file defensively: a single malformed stats file (e.g. from a
+            // job that crashed) must NOT abort the whole notification — the message
+            // should always send so the team knows the run happened. Unparseable files
+            // are skipped (that suite then shows 0/0 via the fmtRow fallback).
+            const statsDir = 'stats';
+            const allStats = fs.readdirSync(statsDir)
+              .filter(f => f.endsWith('.json'))
+              .map(f => {
+                try {
+                  return JSON.parse(fs.readFileSync(path.join(statsDir, f), 'utf8'));
+                } catch (e) {
+                  console.error('Skipping unparseable stats file ' + f + ': ' + e.message);
+                  return null;
+                }
+              })
+              .filter(Boolean);
+
+            // Build lookup: 'Suite Label:ENV LABEL' -> stats object
+            const lookup = {};
+            for (const s of allStats) {
+              lookup[s.suite + ':' + s.env] = s;
+            }
+
+            // ── Helpers ──────────────────────────────────────────────────────
+            const noResults = (s) => s.passed + s.failed + s.flaky + s.skipped === 0;
+            const fmtRow = (suite, env) => {
+              const s = lookup[suite + ':' + env] || { passed: 0, failed: 0, flaky: 0, skipped: 0 };
+              // All zeros = the job wrote no results.json (aborted or timed out), not a pass.
+              if (noResults(s)) {
+                return '\u26a0\ufe0f *[' + env + ']* no results (job aborted or timed out)';
+              }
+              const icon = s.failed > 0 ? '\u274c' : '\u2705';
+              return icon + ' *[' + env + ']* \u2705 ' + s.passed +
+                            '  \u274c ' + s.failed +
+                            '  \ud83d\udfe1 ' + s.flaky +
+                            '  \u23e9 ' + s.skipped;
+            };
+
+            const suites = ['Agreement Manager', 'Article List', 'Article Report', 'Invoice List'];
+            // Invoice List runs on all 4 envs; AM/AA/AR run on staging+dev+preprod only
+            // (institution held until those suites are customer-aware for it).
+            const envsFor = (suite) => suite === 'Invoice List'
+              ? ['STAGING', 'DEV', 'PREPROD', 'DEVTAMPERE']
+              : ['STAGING', 'DEV', 'PREPROD'];
+            const anyFailed = suites.some(suite => envsFor(suite).some(env => {
+              const s = lookup[suite + ':' + env];
+              return !s || s.failed > 0 || noResults(s);
+            }));
+            const runUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY +
+                           '/actions/runs/' + process.env.GITHUB_RUN_ID;
+
+            // ── Build Slack blocks ───────────────────────────────────────────
+            const blocks = [];
+
+            if (anyFailed) {
+              blocks.push({ type: 'section', text: { type: 'mrkdwn', text: '<!channel>' } });
+            }
+
+            blocks.push({
+              type: 'section',
+              text: { type: 'mrkdwn', text: ':performing_arts: *Playwright Test Results*' }
+            });
+
+            for (const suite of suites) {
+              const rows = envsFor(suite).map(env => fmtRow(suite, env)).join('\n');
+              blocks.push({
+                type: 'section',
+                text: { type: 'mrkdwn', text: '*' + suite + '*\n' + rows }
+              });
+            }
+
+            blocks.push({ type: 'divider' });
+
+            blocks.push({
+              type: 'section',
+              text: {
+                type: 'mrkdwn',
+                text: '*Branch:* ' + process.env.GITHUB_REF_NAME +
+                      '  |  *Triggered by:* ' + process.env.GITHUB_EVENT_NAME +
+                      '\n*Run:* ' + runUrl
+              }
+            });
+
+            // ── Post to Slack ────────────────────────────────────────────────
+            const body = JSON.stringify({ channel: process.env.SLACK_CHANNEL_ID, blocks });
+
+            const options = {
+              hostname: 'slack.com',
+              path: '/api/chat.postMessage',
+              method: 'POST',
+              headers: {
+                'Authorization': 'Bearer ' + process.env.SLACK_BOT_TOKEN,
+                'Content-Type': 'application/json',
+                'Content-Length': Buffer.byteLength(body)
+              }
+            };
+
+            const req = https.request(options, res => {
+              let data = '';
+              res.on('data', chunk => data += chunk);
+              res.on('end', () => {
+                const result = JSON.parse(data);
+                if (!result.ok) { console.error('Slack error:', result.error); process.exit(1); }
+                console.log('Slack message sent successfully');
+              });
+            });
+            req.on('error', e => { console.error(e); process.exit(1); });
+            req.write(body);
+            req.end();
+          "
+
+      # Upload the per-run Test_Case_Documentation_<date>.xlsx to Slack so
+      # reviewers can click through and see per-test status. Uses the modern
+      # files.uploadV2 flow (getUploadURLExternal → PUT → completeUploadExternal).
+      - name: Upload Test_Case_Documentation to Slack
+        if: steps.build_xlsx.outputs.out_file != ''
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          XLSX_FILE: ${{ steps.build_xlsx.outputs.out_file }}
+          XLSX_DATE: ${{ steps.build_xlsx.outputs.out_date }}
+        run: |
+          node -e "
+            const fs    = require('fs');
+            const https = require('https');
+            const path  = require('path');
+
+            const filePath = process.env.XLSX_FILE;
+            const fileName = path.basename(filePath);
+            const fileSize = fs.statSync(filePath).size;
+            const channel  = process.env.SLACK_CHANNEL_ID;
+            const token    = process.env.SLACK_BOT_TOKEN;
+            const runUrl   = 'https://github.com/' + process.env.GITHUB_REPOSITORY +
+                             '/actions/runs/' + process.env.GITHUB_RUN_ID;
+
+            // Wrapper that POSTs JSON / form-encoded data to a Slack endpoint.
+            function slackPost(pathname, body, contentType) {
+              return new Promise((resolve, reject) => {
+                const req = https.request({
+                  hostname: 'slack.com',
+                  path: pathname,
+                  method: 'POST',
+                  headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': contentType,
+                    'Content-Length': Buffer.byteLength(body)
+                  }
+                }, res => {
+                  let data = '';
+                  res.on('data', c => data += c);
+                  res.on('end', () => {
+                    try { resolve(JSON.parse(data)); } catch (e) { reject(new Error('Bad JSON: ' + data)); }
+                  });
+                });
+                req.on('error', reject);
+                req.write(body);
+                req.end();
+              });
+            }
+
+            (async () => {
+              // Step 1 — get an upload URL.
+              const params = 'filename=' + encodeURIComponent(fileName) + '&length=' + fileSize;
+              const u1 = await slackPost('/api/files.getUploadURLExternal', params, 'application/x-www-form-urlencoded');
+              if (!u1.ok) throw new Error('getUploadURLExternal failed: ' + JSON.stringify(u1));
+
+              // Step 2 — PUT the file bytes to the upload URL.
+              await new Promise((resolve, reject) => {
+                const url = new URL(u1.upload_url);
+                const req2 = https.request({
+                  hostname: url.hostname,
+                  path: url.pathname + url.search,
+                  method: 'POST',
+                  headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/octet-stream',
+                    'Content-Length': fileSize
+                  }
+                }, res => {
+                  let data = '';
+                  res.on('data', c => data += c);
+                  res.on('end', () => res.statusCode >= 200 && res.statusCode < 300 ? resolve() : reject(new Error('Upload failed: ' + res.statusCode + ' ' + data)));
+                });
+                req2.on('error', reject);
+                fs.createReadStream(filePath).pipe(req2);
+              });
+
+              // Step 3 — finalise the upload, attaching it to the channel.
+              const completeBody = JSON.stringify({
+                files: [{ id: u1.file_id, title: 'Test Case Documentation — ' + process.env.XLSX_DATE }],
+                channel_id: channel,
+                initial_comment: ':bookmark_tabs: *Test Case Documentation* — Run ' + process.env.GITHUB_RUN_NUMBER + '\\nClick to download per-test status (Passed / Failed / Flaky for both envs).\\n_<' + runUrl + '|GitHub Actions run>_'
+              });
+              const u3 = await slackPost('/api/files.completeUploadExternal', completeBody, 'application/json');
+              if (!u3.ok) throw new Error('completeUploadExternal failed: ' + JSON.stringify(u3));
+              console.log('Slack file upload OK:', fileName);
+            })().catch(err => {
+              console.error(err);
+              process.exit(1);
+            });
+          "

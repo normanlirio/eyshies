@@ -1,0 +1,44 @@
+name: "ACS Traceability Check"
+
+# The gate for the traceability scheme (see "Traceability tags" in acs/CLAUDE.md).
+# Unlike every other ACS workflow this runs on pull requests, because that is the
+# only place a gate is useful — it has to fail before the drift is merged, not at
+# 5 AM the next morning.
+#
+# It reads the test LIST, so it needs no browsers, no login, no secrets and no
+# test run: ~30s. The companion ESLint rule (local/require-trace) catches the
+# single-file problems at authoring time and via `npm run lint`; add that here
+# once the suite's pre-existing lint errors are cleared. It deliberately does not gate the scheduled regression run —
+# a CSV typo should not cost a night of test results.
+
+on:
+  pull_request:
+    paths:
+      - "acs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  traceability:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: acs
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: acs/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Catches what one file cannot see: duplicate ids, and drift between the
+      # suite and ACS_Test_Cases_Documentation.csv in both directions.
+      - name: Check traceability
+        run: npm run check:traceability

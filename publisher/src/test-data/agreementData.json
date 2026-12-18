@@ -1,0 +1,643 @@
+[
+  {
+    "name": "AutTest",
+    "description": "Test Active - Read and Publish, Requires Approval set To No, Unlimited Cap Type",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 1,
+    "funders": [
+      "test",
+      "univ",
+      "of",
+      "bo",
+      "arb"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 3
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Expired - Read and Publish, Requires Approval set To No, Capped Quota",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Capped Quota",
+    "cappedQuota": "10",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 2,
+    "funders": [
+      "corp",
+      "mob",
+      "pur"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Read and Publish, Requires Approval set To No, Capped Value",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Submitted",
+    "capType": "Capped Value",
+    "cappedQuota": "0",
+    "cappedValue": "10",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 3,
+    "funders": [
+      "bro",
+      "lit"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": [
+          "Supposed to have Journal but no journal available in test data"
+        ]
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Read and Publish, Requires Approval set To Yes, Unlimited Cap Type",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": true,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "5",
+    "country": "Philippines",
+    "licenses": 4,
+    "funders": [
+      "found",
+      "ins",
+      "can",
+      "shel"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": [
+          "univ",
+          "Test"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Upcoming - Read and Publish, Requires Approval set To Yes, Capped Quota",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": true,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Submitted",
+    "capType": "Capped Quota",
+    "cappedQuota": "15",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "10",
+    "country": "Philippines",
+    "licenses": 5,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 2
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Read and Publish, Requires Approval set To Yes, Capped Value",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": true,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Submitted",
+    "capType": "Capped Value",
+    "cappedQuota": "0",
+    "cappedValue": "15",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "15",
+    "country": "Philippines",
+    "licenses": 6,
+    "funders": [
+      "you"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 3
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": [
+          "Supposed to have Journal but no journal available in test data"
+        ]
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Waiver, Unlimited Cap Type",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Waiver",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 7,
+    "funders": [
+      "AM",
+      "bri"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": [
+          "Supposed to have Journal but no journal available in test data"
+        ]
+      },
+      {
+        "name": "Institution",
+        "value": [
+          "Arc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Discount, Unlimited Cap Type",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Discount",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "37",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 10,
+    "funders": [
+      "can",
+      "shEll",
+      "udoN"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 5
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": [
+          "Supposed to have Journal but no journal available in test data"
+        ]
+      },
+      {
+        "name": "Institution",
+        "value": [
+          "aNd",
+          "Conso",
+          "aRk"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Upcoming - Discount, Capped Quota",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Discount",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Submitted",
+    "capType": "Capped Quota",
+    "cappedQuota": "25",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "39",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 11,
+    "funders": [
+      "car",
+      "bot",
+      "arb",
+      "lEtt"
+    ],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 6
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Active - Discount, Capped Value",
+    "startDate": "01/01/2025",
+    "endDate": "31/12/2025",
+    "agreementType": "Discount",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Submitted",
+    "capType": "Capped Value",
+    "cappedQuota": "0",
+    "cappedValue": "25",
+    "currency": "USD",
+    "discount": "40",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 12,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test - Expired",
+    "startDate": "01/01/2025",
+    "endDate": "31/10/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 13,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test - Upcoming",
+    "startDate": "01/01/2025",
+    "endDate": "31/10/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 14,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 3
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test - Cancelled",
+    "startDate": "01/01/2025",
+    "endDate": "31/10/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 15,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test - Cancelled X Button",
+    "startDate": "01/01/2025",
+    "endDate": "31/10/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 16,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test Expires Today - Read and Publish, Requires Approval set To No, Unlimited Cap Type",
+    "startDate": "01/01/2025",
+    "endDate": "01/01/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 1,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 0
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  },
+  {
+    "name": "AutTest",
+    "description": "Test - Invalid Date",
+    "startDate": "01/01/2025",
+    "endDate": "31/10/2025",
+    "agreementType": "Read & Publish",
+    "requiresApproval": false,
+    "appliesTo": "Corresponding Author",
+    "decidingDate": "Accepted",
+    "capType": "Unlimited",
+    "cappedQuota": "0",
+    "cappedValue": "0",
+    "currency": "USD",
+    "discount": "100",
+    "maxDaysReserved": "0",
+    "country": "Philippines",
+    "licenses": 16,
+    "funders": [],
+    "toggleLinks": [
+      {
+        "name": "Article types",
+        "value": 0
+      },
+      {
+        "name": "Collection",
+        "value": 1
+      },
+      {
+        "name": "Journals",
+        "value": []
+      },
+      {
+        "name": "Institution",
+        "value": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,910 @@
+{
+  "acs-es": {
+    "meta": {
+      "journalId": "acs-es",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/esthag/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Correspondence/Rebuttal",
+                      "label": "Correspondence/Rebuttal"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial"
+                    },
+                    {
+                      "value": "Feature",
+                      "label": "Feature"
+                    },
+                    {
+                      "value": "Letter to the Editor",
+                      "label": "Letter to the Editor"
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective"
+                    },
+                    {
+                      "value": "Policy Analysis",
+                      "label": "Policy Analysis"
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review"
+                    },
+                    {
+                      "value": "Spotlight",
+                      "label": "Spotlight"
+                    },
+                    {
+                      "value": "Viewpoint",
+                      "label": "Viewpoint"
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Comment",
+                      "label": "Comment",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Guest Comment",
+                      "label": "Guest Comment",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Staff Material",
+                      "label": "Staff Material",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Climate Watch",
+                      "label": "Climate Watch",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Environmental News",
+                      "label": "Environmental News",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Excellence in Review",
+                      "label": "Excellence in Review",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Technology Solutions",
+                      "label": "Technology Solutions",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-am": {
+    "meta": {
+      "journalId": "acs-am",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/aamick/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Comment",
+                      "label": "Comment"
+                    },
+                    {
+                      "value": "Proposal",
+                      "label": "Proposal"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Spotlight on Applications",
+                      "label": "Spotlight on Applications",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Forum Article",
+                      "label": "Forum Article",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Letter",
+                      "label": "Letter",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-ja": {
+    "meta": {
+      "journalId": "acs-ja",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/jacsat/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Communication",
+                      "label": "Communication"
+                    },
+                    {
+                      "value": "Proposal",
+                      "label": "Proposal"
+                    },
+                    {
+                      "value": "Comment",
+                      "label": "Comment",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Spotlight",
+                      "label": "Spotlight",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Book Review",
+                      "label": "Book Review",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Computer Software Review",
+                      "label": "Computer Software Review",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-jo": {
+    "meta": {
+      "journalId": "acs-jo",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/joceah/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Note",
+                      "label": "Note"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Featured Article",
+                      "label": "Featured Article",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "JOCSynopsis",
+                      "label": "JOCSynopsis",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Brief Communication",
+                      "label": "Brief Communication",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Recent Reviews",
+                      "label": "Recent Reviews",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-jf": {
+    "meta": {
+      "journalId": "acs-jf",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/jafcau/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Correspondence/Rebuttal",
+                      "label": "Correspondence/Rebuttal"
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective"
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review"
+                    },
+                    {
+                      "value": "Special Issue Preface",
+                      "label": "Special Issue Preface"
+                    },
+                    {
+                      "value": "Viewpoint",
+                      "label": "Viewpoint"
+                    },
+                    {
+                      "value": "Announcement",
+                      "label": "Announcement",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Letter",
+                      "label": "Letter",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Meeting Notices",
+                      "label": "Meeting Notices",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Recent Books",
+                      "label": "Recent Books",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-ol": {
+    "meta": {
+      "journalId": "acs-ol",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/orlef7/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Communication",
+                      "label": "Communication"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-se": {
+    "meta": {
+      "journalId": "acs-se",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"https://pubs.acs.org/page/ascefj/submission/authors.html\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Comment",
+                      "label": "Comment"
+                    },
+                    {
+                      "value": "Letter",
+                      "label": "Letter"
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective"
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Introducing Our Authors",
+                      "label": "Introducing Our Authors",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Sensor Issues",
+                      "label": "Sensor Issues",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  },
+  "acs-ea": {
+    "meta": {
+      "journalId": "acs-ea",
+      "manuscriptTypeCode": null,
+      "workflow": "Original",
+      "version": null,
+      "manuscriptTypeFieldKey": "manuscript_type",
+      "manuscriptTitleFieldKey": null,
+      "configVersion": null
+    },
+    "pages": [
+      {
+        "key": "manuscript_type_page",
+        "title": "Manuscript Type",
+        "order": 0,
+        "fieldsets": [
+          {
+            "key": "manuscript_type",
+            "name": "Manuscript Type",
+            "description": "Follow the guidelines in the <a href=\"\" target=\"_blank\">Information for Authors</a> for submitting your manuscript to avoid unwanted delays.",
+            "order": 0,
+            "fields": [
+              {
+                "type": "DropdownField",
+                "key": "manuscript_type",
+                "display": {
+                  "label": "Manuscript Type",
+                  "description": "",
+                  "placeholder": "Select"
+                },
+                "validation": {
+                  "required": "Please select an option"
+                },
+                "data": {
+                  "options": [
+                    {
+                      "value": "Additions and Corrections",
+                      "label": "Additions and Corrections"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "Correspondence/Rebuttal",
+                      "label": "Correspondence/Rebuttal"
+                    },
+                    {
+                      "value": "Feature",
+                      "label": "Feature"
+                    },
+                    {
+                      "value": "Letter to the Editor",
+                      "label": "Letter to the Editor"
+                    },
+                    {
+                      "value": "Perspective",
+                      "label": "Perspective"
+                    },
+                    {
+                      "value": "Policy Analysis",
+                      "label": "Policy Analysis"
+                    },
+                    {
+                      "value": "Review",
+                      "label": "Review"
+                    },
+                    {
+                      "value": "Viewpoint",
+                      "label": "Viewpoint"
+                    },
+                    {
+                      "value": "Editorial",
+                      "label": "Editorial",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Expression of Concern",
+                      "label": "Expression of Concern",
+                      "isHidden": true
+                    },
+                    {
+                      "value": "Retraction",
+                      "label": "Retraction",
+                      "isHidden": true
+                    }
+                  ],
+                  "labelBy": "label",
+                  "valueBy": "value"
+                },
+                "behavior": null,
+                "config": {
+                  "clearable": false,
+                  "initialEmptyOption": false,
+                  "includeHiddenValues": true,
+                  "size": "50%"
+                },
+                "exportKey": null,
+                "answerKey": null,
+                "requestKey": "manuscriptType",
+                "questionnaireSource": null
+              }
+            ],
+            "footer": null
+          }
+        ]
+      }
+    ]
+  }
+}

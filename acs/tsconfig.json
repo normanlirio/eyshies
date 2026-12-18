@@ -1,0 +1,45 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["node", "@playwright/test"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["tests/*"],
+      "@system/*": ["tests/system/*"],
+      "@regression/*": ["tests/regression/*"],
+      "@pages/*": ["tests/system/pages/*"],
+      "@fixtures/*": ["tests/system/fixtures/*"],
+      "@utils/*": ["tests/system/utils/*"],
+      "@helpers/*": ["tests/system/helpers/*"],
+      "@constants/*": ["tests/system/constants/*"],
+      "@specs/*": ["tests/system/specs/*"]
+    }
+  },
+  "include": [
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "playwright.config.ts",
+    "playwright.config.staging.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "allure-report",
+    "allure-results",
+    "playwright-report"
+  ]
+}

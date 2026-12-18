@@ -1,0 +1,66 @@
+{
+  "manuscripts": {
+    "defaultTitle": "automation_test_title",
+    "searchTest": {
+      "fallbackTitle": "automation_test_title"
+    },
+    "viewDecisionTest": {
+      "title": "Journal of the American Chemical Society",
+      "expectedRecipient": "dama@tzc.edu.cn"
+    },
+    "continueSubmissionTest": {
+      "fallbackTitle": "automation_test_title"
+    },
+    "deleteTest": {
+      "fallbackTitle": "automation_test_title"
+    }
+  },
+  "paths": {
+    "dashboard": "/app/dashboard",
+    "authState": "tests/system/fixtures/auth/auth.json"
+  },
+  "home": {
+    "saveSubmissionTest": {
+      "titlePrefix": "automation_",
+      "journalSearchQuery": "organic",
+      "journalName": "The Journal of Organic Chemistry",
+      "manuscriptType": "Article"
+    }
+  },
+  "submissions": {
+    "workflow": {
+      "titlePrefix": "automation_",
+      "journalSearchQuery": "organic",
+      "journalName": "The Journal of Organic Chemistry",
+      "manuscriptType": "Article"
+    }
+  },
+  "authorDetails": [
+    {
+      "role": "Corresponding Author",
+      "name": "Automation QA",
+      "email": "dama@tzc.edu.cn",
+      "affiliations": [
+        {
+          "primary": "Taizhou University"
+        },
+        {
+          "other": ["MTS"]
+        }
+      ]
+    },
+    {
+      "role": "Author",
+      "name": "New Author",
+      "email": "dama@tzc.edu.cn",
+      "affiliations": [
+        {
+          "primary": "Taizhou University"
+        },
+        {
+          "other": ["MTS"]
+        }
+      ]
+    }
+  ]
+}

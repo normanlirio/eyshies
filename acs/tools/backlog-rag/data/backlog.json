@@ -1,0 +1,962 @@
+[
+  {
+    "id": "bl-11",
+    "line": 11,
+    "status": "done",
+    "category": "Authentication",
+    "description": "User should be able to login successfully",
+    "text": "Authentication User should be able to login successfully"
+  },
+  {
+    "id": "bl-12",
+    "line": 12,
+    "status": "skip",
+    "category": "Authentication",
+    "description": "Should show error message when ACS ID is empty",
+    "text": "Authentication Should show error message when ACS ID is empty"
+  },
+  {
+    "id": "bl-20",
+    "line": 20,
+    "status": "done",
+    "category": "Journal Configuration > ACS OL - Organic Letters",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS OL - Organic Letters Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-21",
+    "line": 21,
+    "status": "done",
+    "category": "Journal Configuration > ACS OL - Organic Letters",
+    "description": "Should have the correct sections when selecting Communication",
+    "text": "Journal Configuration > ACS OL - Organic Letters Should have the correct sections when selecting Communication"
+  },
+  {
+    "id": "bl-25",
+    "line": 25,
+    "status": "done",
+    "category": "Journal Configuration > ACS JO - Journal of Organic Chemistry",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS JO - Journal of Organic Chemistry Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-26",
+    "line": 26,
+    "status": "done",
+    "category": "Journal Configuration > ACS JO - Journal of Organic Chemistry",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS JO - Journal of Organic Chemistry Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-27",
+    "line": 27,
+    "status": "done",
+    "category": "Journal Configuration > ACS JO - Journal of Organic Chemistry",
+    "description": "Should have the correct sections when selecting Note",
+    "text": "Journal Configuration > ACS JO - Journal of Organic Chemistry Should have the correct sections when selecting Note"
+  },
+  {
+    "id": "bl-31",
+    "line": 31,
+    "status": "done",
+    "category": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-32",
+    "line": 32,
+    "status": "done",
+    "category": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-33",
+    "line": 33,
+    "status": "done",
+    "category": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces",
+    "description": "Should have the correct sections when selecting Proposal",
+    "text": "Journal Configuration > ACS AM - ACS Applied Materials & Interfaces Should have the correct sections when selecting Proposal"
+  },
+  {
+    "id": "bl-37",
+    "line": 37,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-38",
+    "line": 38,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-39",
+    "line": 39,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Correspondence/Rebuttal",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Correspondence/Rebuttal"
+  },
+  {
+    "id": "bl-40",
+    "line": 40,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Editorial",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Editorial"
+  },
+  {
+    "id": "bl-41",
+    "line": 41,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Feature",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Feature"
+  },
+  {
+    "id": "bl-42",
+    "line": 42,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Letter to the Editor",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Letter to the Editor"
+  },
+  {
+    "id": "bl-43",
+    "line": 43,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Perspective",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Perspective"
+  },
+  {
+    "id": "bl-44",
+    "line": 44,
+    "status": "done",
+    "category": "Journal Configuration > ACS ES - Environmental Science & Technology",
+    "description": "Should have the correct sections when selecting Policy Analysis",
+    "text": "Journal Configuration > ACS ES - Environmental Science & Technology Should have the correct sections when selecting Policy Analysis"
+  },
+  {
+    "id": "bl-48",
+    "line": 48,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-49",
+    "line": 49,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-50",
+    "line": 50,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Comment",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Comment"
+  },
+  {
+    "id": "bl-51",
+    "line": 51,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Letter",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Letter"
+  },
+  {
+    "id": "bl-52",
+    "line": 52,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Perspective",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Perspective"
+  },
+  {
+    "id": "bl-53",
+    "line": 53,
+    "status": "done",
+    "category": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering",
+    "description": "Should have the correct sections when selecting Review",
+    "text": "Journal Configuration > ACS SE - ACS Sustainable Chemistry & Engineering Should have the correct sections when selecting Review"
+  },
+  {
+    "id": "bl-57",
+    "line": 57,
+    "status": "done",
+    "category": "Journal Configuration > ACS JA - Journal of the American Chemical Society",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS JA - Journal of the American Chemical Society Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-58",
+    "line": 58,
+    "status": "done",
+    "category": "Journal Configuration > ACS JA - Journal of the American Chemical Society",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS JA - Journal of the American Chemical Society Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-59",
+    "line": 59,
+    "status": "done",
+    "category": "Journal Configuration > ACS JA - Journal of the American Chemical Society",
+    "description": "Should have the correct sections when selecting Communication",
+    "text": "Journal Configuration > ACS JA - Journal of the American Chemical Society Should have the correct sections when selecting Communication"
+  },
+  {
+    "id": "bl-60",
+    "line": 60,
+    "status": "done",
+    "category": "Journal Configuration > ACS JA - Journal of the American Chemical Society",
+    "description": "Should have the correct sections when selecting Proposal",
+    "text": "Journal Configuration > ACS JA - Journal of the American Chemical Society Should have the correct sections when selecting Proposal"
+  },
+  {
+    "id": "bl-64",
+    "line": 64,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Additions and Corrections",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Additions and Corrections"
+  },
+  {
+    "id": "bl-65",
+    "line": 65,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Article",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Article"
+  },
+  {
+    "id": "bl-66",
+    "line": 66,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Correspondence/Rebuttal",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Correspondence/Rebuttal"
+  },
+  {
+    "id": "bl-67",
+    "line": 67,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Perspective",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Perspective"
+  },
+  {
+    "id": "bl-68",
+    "line": 68,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Review",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Review"
+  },
+  {
+    "id": "bl-69",
+    "line": 69,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Special Issue Preface",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Special Issue Preface"
+  },
+  {
+    "id": "bl-70",
+    "line": 70,
+    "status": "done",
+    "category": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry",
+    "description": "Should have the correct sections when selecting Viewpoint",
+    "text": "Journal Configuration > ACS JF - Journal of Agricultural and Food Chemistry Should have the correct sections when selecting Viewpoint"
+  },
+  {
+    "id": "bl-76",
+    "line": 76,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as author",
+    "text": "Logout Verify user is redirected to /app/home after logging out as author"
+  },
+  {
+    "id": "bl-77",
+    "line": 77,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as reviewer - use truemotor1 as login and using the same password.",
+    "text": "Logout Verify user is redirected to /app/home after logging out as reviewer - use truemotor1 as login and using the same password."
+  },
+  {
+    "id": "bl-78",
+    "line": 78,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as author and should be redirected to app/login?code=1000 after clicking Log in",
+    "text": "Logout Verify user is redirected to /app/home after logging out as author and should be redirected to app/login?code=1000 after clicking Log in"
+  },
+  {
+    "id": "bl-79",
+    "line": 79,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as author and should be redirected to app/login?code=1000 after registering a new account",
+    "text": "Logout Verify user is redirected to /app/home after logging out as author and should be redirected to app/login?code=1000 after registering a new account"
+  },
+  {
+    "id": "bl-80",
+    "line": 80,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as reviewer and should be redirected to app/login?code=1000 after clicking Log in",
+    "text": "Logout Verify user is redirected to /app/home after logging out as reviewer and should be redirected to app/login?code=1000 after clicking Log in"
+  },
+  {
+    "id": "bl-81",
+    "line": 81,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user is redirected to /app/home after logging out as reviewer and should be redirected to app/login?code=1000 after registering a new account",
+    "text": "Logout Verify user is redirected to /app/home after logging out as reviewer and should be redirected to app/login?code=1000 after registering a new account"
+  },
+  {
+    "id": "bl-82",
+    "line": 82,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user cannot access /app/dashboard after logging out as author",
+    "text": "Logout Verify user cannot access /app/dashboard after logging out as author"
+  },
+  {
+    "id": "bl-83",
+    "line": 83,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user cannot access /app/submission?journal=acs-es after logging out as author",
+    "text": "Logout Verify user cannot access /app/submission?journal=acs-es after logging out as author"
+  },
+  {
+    "id": "bl-84",
+    "line": 84,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user cannot access /app/dashboard after logging out as reviewer",
+    "text": "Logout Verify user cannot access /app/dashboard after logging out as reviewer"
+  },
+  {
+    "id": "bl-85",
+    "line": 85,
+    "status": "done",
+    "category": "Logout",
+    "description": "Verify user cannot access /app/submission?journal=acs-es after logging out as reviewer",
+    "text": "Logout Verify user cannot access /app/submission?journal=acs-es after logging out as reviewer"
+  },
+  {
+    "id": "bl-89",
+    "line": 89,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should be able to search a submission",
+    "text": "Author Dashboard Should be able to search a submission"
+  },
+  {
+    "id": "bl-90",
+    "line": 90,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should be able to validate Corresponding Author email and primary affiliation",
+    "text": "Author Dashboard Should be able to validate Corresponding Author email and primary affiliation"
+  },
+  {
+    "id": "bl-91",
+    "line": 91,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should be able to open view decision modal",
+    "text": "Author Dashboard Should be able to open view decision modal"
+  },
+  {
+    "id": "bl-92",
+    "line": 92,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should be able to continue submission",
+    "text": "Author Dashboard Should be able to continue submission"
+  },
+  {
+    "id": "bl-93",
+    "line": 93,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should be able to delete a manuscript",
+    "text": "Author Dashboard Should be able to delete a manuscript"
+  },
+  {
+    "id": "bl-94",
+    "line": 94,
+    "status": "skip",
+    "category": "Author Dashboard",
+    "description": "Should validate awaiting submission count when creating and deleting",
+    "text": "Author Dashboard Should validate awaiting submission count when creating and deleting"
+  },
+  {
+    "id": "bl-100",
+    "line": 100,
+    "status": "skip",
+    "category": "Author Information",
+    "description": "Should verify adding author and corresponding author",
+    "text": "Author Information Should verify adding author and corresponding author"
+  },
+  {
+    "id": "bl-101",
+    "line": 101,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify Corresponding Author message should dispapper upon adding a Correspinding Author — test `should hide the \"at least one Corresponding Author\" message once one is added` (`authorinfo.regression.spec.ts:775`): saves an author list with no Corresponding Author, asserts the section-level validation \"There must be at least one Corresponding Author - The Corresponding Author is the primary point of contact during submission and review\" (`AUTHOR_ERRORS.CORRESPONDING_AUTHOR_REQUIRED`), then adds one and asserts it's gone. Verified live 2026-08-06.",
+    "text": "Author Information Should verify Corresponding Author message should dispapper upon adding a Correspinding Author — test `should hide the \"at least one Corresponding Author\" message once one is added` (`authorinfo.regression.spec.ts:775`): saves an author list with no Corresponding Author, asserts the section-level validation \"There must be at least one Corresponding Author - The Corresponding Author is the primary point of contact during submission and review\" (`AUTHOR_ERRORS.CORRESPONDING_AUTHOR_REQUIRED`), then adds one and asserts it's gone. Verified live 2026-08-06."
+  },
+  {
+    "id": "bl-102",
+    "line": 102,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify currently logged in user can add themselves as Authors by clicking Add Me as Author — test `should add the logged-in user as an author via \"Add Me as Author\"` (`authorinfo.regression.spec.ts:649`): asserts the form pre-fills Email/First/Last name from the logged-in profile, then saves. Discovered live that \"Add Me as Author\" also pre-fills an already-verified affiliation (no \"Add Affiliation\" step needed) and defaults to the plain \"Author\" role, not Corresponding Author — matches the existing `addSAasCorrespondingAuthor()` page-object helper, which explicitly sets the CA role afterward for flows that need it. Verified live 2026-08-06.",
+    "text": "Author Information Should verify currently logged in user can add themselves as Authors by clicking Add Me as Author — test `should add the logged-in user as an author via \"Add Me as Author\"` (`authorinfo.regression.spec.ts:649`): asserts the form pre-fills Email/First/Last name from the logged-in profile, then saves. Discovered live that \"Add Me as Author\" also pre-fills an already-verified affiliation (no \"Add Affiliation\" step needed) and defaults to the plain \"Author\" role, not Corresponding Author — matches the existing `addSAasCorrespondingAuthor()` page-object helper, which explicitly sets the CA role afterward for flows that need it. Verified live 2026-08-06."
+  },
+  {
+    "id": "bl-103",
+    "line": 103,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify User can add multiple Authors",
+    "text": "Author Information Should verify User can add multiple Authors"
+  },
+  {
+    "id": "bl-104",
+    "line": 104,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify User can edit an Author and save changes — merged into the existing delete-author test, now `should be able to edit and delete an author` (`authorinfo.regression.spec.ts:530`): adds+saves an author, edits their email and saves again, asserts the card is still present, then deletes as before. Kept as one test rather than a near-duplicate of `should be able to edit an author that was pre-populated by the extractor` (which covers the same edit-and-save mechanism on an extractor-populated author instead of a manually-added one). Discovered and fixed a real selector bug in the process: `authorRowTrashIcon`/`authorRowEditIcon` (`AuthorInformation.ts`) were unscoped and also matched an expanded row's nested affiliation delete/edit buttons (both use Trash/NotePencil icons) once an author row is left expanded after an edit — scoped both to `.form-entity__header__actions`. Verified live 2026-08-06.",
+    "text": "Author Information Should verify User can edit an Author and save changes — merged into the existing delete-author test, now `should be able to edit and delete an author` (`authorinfo.regression.spec.ts:530`): adds+saves an author, edits their email and saves again, asserts the card is still present, then deletes as before. Kept as one test rather than a near-duplicate of `should be able to edit an author that was pre-populated by the extractor` (which covers the same edit-and-save mechanism on an extractor-populated author instead of a manually-added one). Discovered and fixed a real selector bug in the process: `authorRowTrashIcon`/`authorRowEditIcon` (`AuthorInformation.ts`) were unscoped and also matched an expanded row's nested affiliation delete/edit buttons (both use Trash/NotePencil icons) once an author row is left expanded after an edit — scoped both to `.form-entity__header__actions`. Verified live 2026-08-06."
+  },
+  {
+    "id": "bl-105",
+    "line": 105,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify User can add different affiliations — duplicate of the Affiliation-section coverage below; every affiliation regression test (`should set a new primary affiliation via the Set Primary link`, `should set a new primary affiliation by dragging it to the top of the list`, `should delete an affiliation`, etc.) adds real affiliations via the shared `addAffiliation` helper. No standalone test needed.",
+    "text": "Author Information Should verify User can add different affiliations — duplicate of the Affiliation-section coverage below; every affiliation regression test (`should set a new primary affiliation via the Set Primary link`, `should set a new primary affiliation by dragging it to the top of the list`, `should delete an affiliation`, etc.) adds real affiliations via the shared `addAffiliation` helper. No standalone test needed."
+  },
+  {
+    "id": "bl-106",
+    "line": 106,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify User can set primary affiliation by clicking Primary Affiliation link — duplicate of `should set a new primary affiliation via the Set Primary link` (Affiliation section below / `authorinfo.regression.spec.ts:430`). No new test needed.",
+    "text": "Author Information Should verify User can set primary affiliation by clicking Primary Affiliation link — duplicate of `should set a new primary affiliation via the Set Primary link` (Affiliation section below / `authorinfo.regression.spec.ts:430`). No new test needed."
+  },
+  {
+    "id": "bl-107",
+    "line": 107,
+    "status": "done",
+    "category": "Author Information",
+    "description": "Should verify User can by drag and dropping the desired affiliation to top of the list — duplicate of `should set a new primary affiliation by dragging it to the top of the list` (Affiliation section below / `authorinfo.regression.spec.ts:456`). No new test needed.",
+    "text": "Author Information Should verify User can by drag and dropping the desired affiliation to top of the list — duplicate of `should set a new primary affiliation by dragging it to the top of the list` (Affiliation section below / `authorinfo.regression.spec.ts:456`). No new test needed."
+  },
+  {
+    "id": "bl-108",
+    "line": 108,
+    "status": "todo",
+    "category": "Author Information",
+    "description": "Should verify User can click the Add me as Author and verify fields are pre-populated correctly",
+    "text": "Author Information Should verify User can click the Add me as Author and verify fields are pre-populated correctly"
+  },
+  {
+    "id": "bl-112",
+    "line": 112,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify valid organization and should prepopulate fields like City, County, Zip — implemented (with 99) as `should prepopulate and disable location fields after selecting an organization`: selects a known org, asserts City/Zip are populated and disabled. Verified green (full regression run) 2026-07-30.",
+    "text": "Affiliation Should verify valid organization and should prepopulate fields like City, County, Zip — implemented (with 99) as `should prepopulate and disable location fields after selecting an organization`: selects a known org, asserts City/Zip are populated and disabled. Verified green (full regression run) 2026-07-30."
+  },
+  {
+    "id": "bl-113",
+    "line": 113,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify fields like City, Country, zip are disabled after selecting an organization — see the consolidated test above. Verified green 2026-07-30.",
+    "text": "Affiliation Should verify fields like City, Country, zip are disabled after selecting an organization — see the consolidated test above. Verified green 2026-07-30."
+  },
+  {
+    "id": "bl-114",
+    "line": 114,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify user can save a new affiliation — no standalone test; exercised by the set-primary/drag tests (they add affiliations and assert the resulting cards) and the department/viewport regression tests. Card renders client-side. Verified green 2026-07-30.",
+    "text": "Affiliation Should verify user can save a new affiliation — no standalone test; exercised by the set-primary/drag tests (they add affiliations and assert the resulting cards) and the department/viewport regression tests. Card renders client-side. Verified green 2026-07-30."
+  },
+  {
+    "id": "bl-115",
+    "line": 115,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify user can delete an affiliation — `should delete an affiliation`: adds an affiliation, deletes it via the card's trash icon, asserts the card is gone. Dismisses the draft-save 403 toast and hovers the card (delete icon is hover-revealed) before clicking. Verified green 2026-07-31.",
+    "text": "Affiliation Should verify user can delete an affiliation — `should delete an affiliation`: adds an affiliation, deletes it via the card's trash icon, asserts the card is gone. Dismisses the draft-save 403 toast and hovers the card (delete icon is hover-revealed) before clicking. Verified green 2026-07-31."
+  },
+  {
+    "id": "bl-116",
+    "line": 116,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify User can set new primary affiliation by clicking Set Primary link — `should set a new primary affiliation via the Set Primary link`: adds two affiliations, clicks \"Set as primary\" on the second, asserts it moves to the top and shows the Primary tag. The draft-save 403 toast (automation-only, see memory `project_draft_save_403_wrong_token_scope`) is dismissed via its close \"X\" before each add and before the Set-Primary click. Verified green (full regression run) 2026-07-30.",
+    "text": "Affiliation Should verify User can set new primary affiliation by clicking Set Primary link — `should set a new primary affiliation via the Set Primary link`: adds two affiliations, clicks \"Set as primary\" on the second, asserts it moves to the top and shows the Primary tag. The draft-save 403 toast (automation-only, see memory `project_draft_save_403_wrong_token_scope`) is dismissed via its close \"X\" before each add and before the Set-Primary click. Verified green (full regression run) 2026-07-30."
+  },
+  {
+    "id": "bl-117",
+    "line": 117,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify User can set new primary affiliation by drag and dropping the desired affilation to top of the list — `should set a new primary affiliation by dragging it to the top of the list`: drags the second affiliation's handle above the first; same toast-dismissal handling. Verified green (full regression run) 2026-07-30.",
+    "text": "Affiliation Should verify User can set new primary affiliation by drag and dropping the desired affilation to top of the list — `should set a new primary affiliation by dragging it to the top of the list`: drags the second affiliation's handle above the first; same toast-dismissal handling. Verified green (full regression run) 2026-07-30."
+  },
+  {
+    "id": "bl-118",
+    "line": 118,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify typeahead correctly shows correct list of organization depending the input of the user — test `should list organizations matching the typed query in the typeahead`: types a partial org name and asserts a matching organization appears in the typeahead. Verified green 2026-07-29.",
+    "text": "Affiliation Should verify typeahead correctly shows correct list of organization depending the input of the user — test `should list organizations matching the typed query in the typeahead`: types a partial org name and asserts a matching organization appears in the typeahead. Verified green 2026-07-29."
+  },
+  {
+    "id": "bl-126",
+    "line": 126,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display required field error messages when saving an empty author form",
+    "text": "Regression > Author Information Should display required field error messages when saving an empty author form"
+  },
+  {
+    "id": "bl-127",
+    "line": 127,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error when a duplicate email is used for a second author",
+    "text": "Regression > Author Information Should display an error when a duplicate email is used for a second author"
+  },
+  {
+    "id": "bl-128",
+    "line": 128,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error when a duplicate affiliation is used for the same author — now the duplicate step of `should validate the affiliation modal for required fields and duplicates` (merged 2026-07-27; see the Affiliation section below).",
+    "text": "Regression > Author Information Should display an error when a duplicate affiliation is used for the same author — now the duplicate step of `should validate the affiliation modal for required fields and duplicates` (merged 2026-07-27; see the Affiliation section below)."
+  },
+  {
+    "id": "bl-129",
+    "line": 129,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error when there no affiliation upon clicking Save — consolidated into `should display required field error messages when saving an empty author form`, whose empty save already asserts `AFFILIATION_REQUIRED` alongside the other required-field errors (standalone `no affiliation on save` test removed 2026-07-27; a chained second save on the same form commits and navigates to the dashboard, so it can't be re-run on one draft).",
+    "text": "Regression > Author Information Should display an error when there no affiliation upon clicking Save — consolidated into `should display required field error messages when saving an empty author form`, whose empty save already asserts `AFFILIATION_REQUIRED` alongside the other required-field errors (standalone `no affiliation on save` test removed 2026-07-27; a chained second save on the same form commits and navigates to the dashboard, so it can't be re-run on one draft)."
+  },
+  {
+    "id": "bl-130",
+    "line": 130,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error on First and Last name when entering invalid characters - Name cannot include special characters. If this author only has one name, enter an asterisk (\\*) into the \"First or Given Name\" field and the single name into the \"Last or Family Name\" field. — single consolidated test `should display an error on First and Last name when entering invalid characters` (fills and asserts BOTH name fields by input id, since the message embeds both labels and label-based locators would be strict-mode ambiguous). Verified live 2026-07-17.",
+    "text": "Regression > Author Information Should display an error on First and Last name when entering invalid characters - Name cannot include special characters. If this author only has one name, enter an asterisk (\\*) into the \"First or Given Name\" field and the single name into the \"Last or Family Name\" field. — single consolidated test `should display an error on First and Last name when entering invalid characters` (fills and asserts BOTH name fields by input id, since the message embeds both labels and label-based locators would be strict-mode ambiguous). Verified live 2026-07-17."
+  },
+  {
+    "id": "bl-132",
+    "line": 132,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should be able to delete an Author",
+    "text": "Regression > Author Information Should be able to delete an Author"
+  },
+  {
+    "id": "bl-133",
+    "line": 133,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should be able to Edit an author that was pre-populated by the extractor",
+    "text": "Regression > Author Information Should be able to Edit an author that was pre-populated by the extractor"
+  },
+  {
+    "id": "bl-134",
+    "line": 134,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error message when entering invalid email — on Save, an email with an \"@\" but a missing domain (e.g. `asdasd@`) shows the inline error \"Enter a valid email\". (Note: values without an \"@\" or with a domain-like part, e.g. `plaintext` / `abc@def`, are not caught by this inline check — they silently fail the save.) Verified live 2026-07-15.",
+    "text": "Regression > Author Information Should display an error message when entering invalid email — on Save, an email with an \"@\" but a missing domain (e.g. `asdasd@`) shows the inline error \"Enter a valid email\". (Note: values without an \"@\" or with a domain-like part, e.g. `plaintext` / `abc@def`, are not caught by this inline check — they silently fail the save.) Verified live 2026-07-15."
+  },
+  {
+    "id": "bl-135",
+    "line": 135,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should verify api to http 400 when a new email is entered",
+    "text": "Regression > Author Information Should verify api to http 400 when a new email is entered"
+  },
+  {
+    "id": "bl-136",
+    "line": 136,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should verify existing email - Expected behavior should fill up First and Last name: Test data: alex.rivera@stanford.edu, First name : Alex Last Name: Rivera",
+    "text": "Regression > Author Information Should verify existing email - Expected behavior should fill up First and Last name: Test data: alex.rivera@stanford.edu, First name : Alex Last Name: Rivera"
+  },
+  {
+    "id": "bl-137",
+    "line": 137,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error message when entering invalid First or Given Name — consolidated into the `First and Last name when entering invalid characters` test above (single-field tests removed 2026-07-17).",
+    "text": "Regression > Author Information Should display an error message when entering invalid First or Given Name — consolidated into the `First and Last name when entering invalid characters` test above (single-field tests removed 2026-07-17)."
+  },
+  {
+    "id": "bl-138",
+    "line": 138,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should display an error message when entering invalid Last or Family Name — consolidated into the `First and Last name when entering invalid characters` test above (single-field tests removed 2026-07-17).",
+    "text": "Regression > Author Information Should display an error message when entering invalid Last or Family Name — consolidated into the `First and Last name when entering invalid characters` test above (single-field tests removed 2026-07-17)."
+  },
+  {
+    "id": "bl-139",
+    "line": 139,
+    "status": "done",
+    "category": "Regression > Author Information",
+    "description": "Should verify Corresponding Author checkbox is disabled when a Corresponding Author already exists in the list — test `should disable the Corresponding Author checkbox when a corresponding author already exists` (`authorinfo.regression.spec.ts:736`): the CA role checkbox carries `disabled` on every other author form once one CA exists. The draft-save 403 toast noted below (see memory `project_draft_save_403_wrong_token_scope`) is automation-only and client-side-cosmetic — it doesn't block this assertion.",
+    "text": "Regression > Author Information Should verify Corresponding Author checkbox is disabled when a Corresponding Author already exists in the list — test `should disable the Corresponding Author checkbox when a corresponding author already exists` (`authorinfo.regression.spec.ts:736`): the CA role checkbox carries `disabled` on every other author form once one CA exists. The draft-save 403 toast noted below (see memory `project_draft_save_403_wrong_token_scope`) is automation-only and client-side-cosmetic — it doesn't block this assertion."
+  },
+  {
+    "id": "bl-143",
+    "line": 143,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify required fields (oreganization, city, country, zip) — consolidated with the duplicate-affiliation case into one run: `should validate the affiliation modal for required fields and duplicates`. Submitting the modal empty surfaces required errors on **Organization, Country, and City** only; Zip/Postal Code and State carry the `field--required` class but do NOT block an empty submit (they auto-populate from the chosen organization). Verified live 2026-07-27.",
+    "text": "Affiliation Should verify required fields (oreganization, city, country, zip) — consolidated with the duplicate-affiliation case into one run: `should validate the affiliation modal for required fields and duplicates`. Submitting the modal empty surfaces required errors on **Organization, Country, and City** only; Zip/Postal Code and State carry the `field--required` class but do NOT block an empty submit (they auto-populate from the chosen organization). Verified live 2026-07-27."
+  },
+  {
+    "id": "bl-144",
+    "line": 144,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify unique affiliation - Affiliation should only exist once in an Author — covered by the same `should validate the affiliation modal for required fields and duplicates` test: adds the same organization twice to one author and asserts the affiliation-modal validation error. (Replaces the earlier standalone `duplicate affiliation` test.)",
+    "text": "Affiliation Should verify unique affiliation - Affiliation should only exist once in an Author — covered by the same `should validate the affiliation modal for required fields and duplicates` test: adds the same organization twice to one author and asserts the affiliation-modal validation error. (Replaces the earlier standalone `duplicate affiliation` test.)"
+  },
+  {
+    "id": "bl-145",
+    "line": 145,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify organization is still valid even it is not known from the system - entering an unknown organization should display \"We could not identify your organization. Your entry <org> will still be used as your organization.\" - test `should show the fallback notice for an unknown organization` types an unrecognized org into the affiliation typeahead and asserts the fallback notice. Verified live 2026-07-28. NB: only the notice is asserted — the \"can still be saved & added to the author\" half was left out to keep the test simple and non-flaky, because force-clicking Add on the unknown-org modal navigates to the dashboard rather than committing the entry (the free-text org needs a different commit flow: select the typeahead notice item, then supply City/Country manually). Extend later if that save-path coverage is needed.",
+    "text": "Affiliation Should verify organization is still valid even it is not known from the system - entering an unknown organization should display \"We could not identify your organization. Your entry <org> will still be used as your organization.\" - test `should show the fallback notice for an unknown organization` types an unrecognized org into the affiliation typeahead and asserts the fallback notice. Verified live 2026-07-28. NB: only the notice is asserted — the \"can still be saved & added to the author\" half was left out to keep the test simple and non-flaky, because force-clicking Add on the unknown-org modal navigates to the dashboard rather than committing the entry (the free-text org needs a different commit flow: select the typeahead notice item, then supply City/Country manually). Extend later if that save-path coverage is needed."
+  },
+  {
+    "id": "bl-146",
+    "line": 146,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify department not exceed 300 characters — test `should reject a Department longer than 300 characters`. The Department input has NO `maxlength` attribute (it accepts the text), so the limit is enforced at submit: with a valid org (auto-fills Country/City) plus an over-length department, clicking Add surfaces a validation error on the Department field. Asserts the error is shown (copy not hardcoded). Verified live 2026-07-28.",
+    "text": "Affiliation Should verify department not exceed 300 characters — test `should reject a Department longer than 300 characters`. The Department input has NO `maxlength` attribute (it accepts the text), so the limit is enforced at submit: with a valid org (auto-fills Country/City) plus an over-length department, clicking Add surfaces a validation error on the Department field. Asserts the error is shown (copy not hardcoded). Verified live 2026-07-28."
+  },
+  {
+    "id": "bl-147",
+    "line": 147,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify department does not go out of the viewport when entering a realistic and valid 300 character department name — test `should keep a saved affiliation Department within the viewport for a 300-character name`. Saves an affiliation (valid org auto-fills Country/City) with a realistic, spaced 300-char department, then asserts the SAVED affiliation card wraps the text with no horizontal overflow (`scrollWidth <= clientWidth`) and stays within the viewport. This is the real behavior — a realistic spaced name wraps; the known bug is an unbroken no-space string that overflows past the viewport. Verified live 2026-07-28. (NB: the draft-save 403 toast may appear but doesn't affect the client-side card render / assertion.)",
+    "text": "Affiliation Should verify department does not go out of the viewport when entering a realistic and valid 300 character department name — test `should keep a saved affiliation Department within the viewport for a 300-character name`. Saves an affiliation (valid org auto-fills Country/City) with a realistic, spaced 300-char department, then asserts the SAVED affiliation card wraps the text with no horizontal overflow (`scrollWidth <= clientWidth`) and stays within the viewport. This is the real behavior — a realistic spaced name wraps; the known bug is an unbroken no-space string that overflows past the viewport. Verified live 2026-07-28. (NB: the draft-save 403 toast may appear but doesn't affect the client-side card render / assertion.)"
+  },
+  {
+    "id": "bl-148",
+    "line": 148,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify Organizations have zip codes — new `Regression - Affiliation` describe in `authorinfo.regression.spec.ts` (`should prepopulate a disabled Zip/Postal Code for \"<org>\"`), one parameterized test per org over `ORGS_WITH_ZIP_CODE`. Each opens the affiliation modal, selects the org, and asserts the **Zip / Postal Code** field auto-populates (`not.toHaveValue('')`) and is disabled. NB: the DOM label carries spaces around the slash — `Zip / Postal Code`, not `Zip/Postal Code` (this is why the sibling `should prepopulate and disable location fields…` test's zip assert had gone stale). All 5 orgs verified live 2026-08-26.",
+    "text": "Affiliation Should verify Organizations have zip codes — new `Regression - Affiliation` describe in `authorinfo.regression.spec.ts` (`should prepopulate a disabled Zip/Postal Code for \"<org>\"`), one parameterized test per org over `ORGS_WITH_ZIP_CODE`. Each opens the affiliation modal, selects the org, and asserts the **Zip / Postal Code** field auto-populates (`not.toHaveValue('')`) and is disabled. NB: the DOM label carries spaces around the slash — `Zip / Postal Code`, not `Zip/Postal Code` (this is why the sibling `should prepopulate and disable location fields…` test's zip assert had gone stale). All 5 orgs verified live 2026-08-26."
+  },
+  {
+    "id": "bl-153",
+    "line": 153,
+    "status": "done",
+    "category": "Affiliation",
+    "description": "Should verify organizations WITHOUT a zip code leave the field empty and editable — mirror test `should leave the Zip/Postal Code empty and editable for \"<org>\"`, parameterized over `ORGS_WITHOUT_ZIP_CODE`. Selecting such an org still fills and locks City, but the **Zip / Postal Code** field unlocks (`toBeEnabled()`), stays empty, and accepts a typed-in postal code. `University of New South Wales` was moved here from the list above: the exact-name record (Oatley, AU) genuinely has no postal code in the org directory, while every child record does (…Medical Society 2052, …3DXLab 2021, …Faculty of Science 2052) — confirmed live against the typeahead 2026-09-01, which is why the old assert failed in CI. Assert order matters: the field starts out disabled+empty, so check `toBeEnabled()` first (the unlock is the signal the org resolved), then the empty value. Verified live 2026-09-01.",
+    "text": "Affiliation Should verify organizations WITHOUT a zip code leave the field empty and editable — mirror test `should leave the Zip/Postal Code empty and editable for \"<org>\"`, parameterized over `ORGS_WITHOUT_ZIP_CODE`. Selecting such an org still fills and locks City, but the **Zip / Postal Code** field unlocks (`toBeEnabled()`), stays empty, and accepts a typed-in postal code. `University of New South Wales` was moved here from the list above: the exact-name record (Oatley, AU) genuinely has no postal code in the org directory, while every child record does (…Medical Society 2052, …3DXLab 2021, …Faculty of Science 2052) — confirmed live against the typeahead 2026-09-01, which is why the old assert failed in CI. Assert order matters: the field starts out disabled+empty, so check `toBeEnabled()` first (the unlock is the signal the org resolved), then the empty value. Verified live 2026-09-01."
+  },
+  {
+    "id": "bl-169",
+    "line": 169,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should display the exact OFAC sanctions message for a .kp author email",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should display the exact OFAC sanctions message for a .kp author email"
+  },
+  {
+    "id": "bl-170",
+    "line": 170,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should block every North Korea (.kp) email domain variant (casing, subdomains, `.edu/.gov/.com.kp`, whitespace)",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should block every North Korea (.kp) email domain variant (casing, subdomains, `.edu/.gov/.com.kp`, whitespace)"
+  },
+  {
+    "id": "bl-171",
+    "line": 171,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should not block look-alike domains that merely contain \"kp\" (`kpmg.com`, `kp.com`, `company.kp.com`, …)",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should not block look-alike domains that merely contain \"kp\" (`kpmg.com`, `kp.com`, `company.kp.com`, …)"
+  },
+  {
+    "id": "bl-172",
+    "line": 172,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should prevent saving an author whose email is a .kp domain",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should prevent saving an author whose email is a .kp domain"
+  },
+  {
+    "id": "bl-173",
+    "line": 173,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should block a .kp email on the Corresponding Author role",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should block a .kp email on the Corresponding Author role"
+  },
+  {
+    "id": "bl-174",
+    "line": 174,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should block a .kp email via \"Add Me as Author\" / submitter's own profile",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should block a .kp email via \"Add Me as Author\" / submitter's own profile"
+  },
+  {
+    "id": "bl-175",
+    "line": 175,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should block a .kp email pre-populated by the AI extractor — uploads `manuscript-kp.docx` (built from `manuscript.docx` with the corresponding author's email swapped to `alex.rivera@university.kp`); after extraction, opening the extracted author shows the OFAC block. Verified live 2026-07-17.",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should block a .kp email pre-populated by the AI extractor — uploads `manuscript-kp.docx` (built from `manuscript.docx` with the corresponding author's email swapped to `alex.rivera@university.kp`); after extraction, opening the extracted author shows the OFAC block. Verified live 2026-07-17."
+  },
+  {
+    "id": "bl-176",
+    "line": 176,
+    "status": "done",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Should re-fire the block when editing a saved author's email to .kp — test `should re-fire the OFAC block when an existing author email is edited to a .kp domain`: uses the extractor to get an author already in the list (valid email), edits the email to `author@university.kp`, and asserts the OFAC block re-fires. (Uses an extractor-populated author rather than a Save-committed one to avoid the 403 draft-save blocker.) Verified live 2026-07-17.",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Should re-fire the block when editing a saved author's email to .kp — test `should re-fire the OFAC block when an existing author email is edited to a .kp domain`: uses the extractor to get an author already in the list (valid email), edits the email to `author@university.kp`, and asserts the OFAC block re-fires. (Uses an extractor-populated author rather than a Save-committed one to avoid the 403 draft-save blocker.) Verified live 2026-07-17."
+  },
+  {
+    "id": "bl-177",
+    "line": 177,
+    "status": "todo",
+    "category": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information",
+    "description": "Server-side enforcement at save/submit — **blocked on engineering answer**: the visible block is client-side only; confirm the backend independently rejects `.kp` (else bypassable via API / Paragon Plus revert path)",
+    "text": "Sanctions / Country Screening (OFAC) > `.kp` email domain block — Author Information Server-side enforcement at save/submit — **blocked on engineering answer**: the visible block is client-side only; confirm the backend independently rejects `.kp` (else bypassable via API / Paragon Plus revert path)"
+  },
+  {
+    "id": "bl-184",
+    "line": 184,
+    "status": "todo",
+    "category": "Sanctions / Country Screening (OFAC) > Affiliation-country block",
+    "description": "Should block a submission when an author affiliation resolves to North Korea",
+    "text": "Sanctions / Country Screening (OFAC) > Affiliation-country block Should block a submission when an author affiliation resolves to North Korea"
+  },
+  {
+    "id": "bl-185",
+    "line": 185,
+    "status": "todo",
+    "category": "Sanctions / Country Screening (OFAC) > Affiliation-country block",
+    "description": "Should block a submission when the submitter's own profile affiliation is North Korea",
+    "text": "Sanctions / Country Screening (OFAC) > Affiliation-country block Should block a submission when the submitter's own profile affiliation is North Korea"
+  },
+  {
+    "id": "bl-186",
+    "line": 186,
+    "status": "todo",
+    "category": "Sanctions / Country Screening (OFAC) > Affiliation-country block",
+    "description": "Should allow a submission with a non-sanctioned affiliation (negative control)",
+    "text": "Sanctions / Country Screening (OFAC) > Affiliation-country block Should allow a submission with a non-sanctioned affiliation (negative control)"
+  },
+  {
+    "id": "bl-197",
+    "line": 197,
+    "status": "skip",
+    "category": "Sanctions / Country Screening (OFAC) > IP-based screening — **out of scope**",
+    "description": "IP block for North Korea submissions (will not implement)",
+    "text": "Sanctions / Country Screening (OFAC) > IP-based screening — **out of scope** IP block for North Korea submissions (will not implement)"
+  },
+  {
+    "id": "bl-203",
+    "line": 203,
+    "status": "skip",
+    "category": "Submission Workflow",
+    "description": "Should be able to save a submission with manuscript title only",
+    "text": "Submission Workflow Should be able to save a submission with manuscript title only"
+  },
+  {
+    "id": "bl-204",
+    "line": 204,
+    "status": "skip",
+    "category": "Submission Workflow",
+    "description": "Should be able to add me as an author from Author Information step",
+    "text": "Submission Workflow Should be able to add me as an author from Author Information step"
+  },
+  {
+    "id": "bl-210",
+    "line": 210,
+    "status": "done",
+    "category": "Sections - Details and Comments",
+    "description": "Should verify end to end for details and comments",
+    "text": "Sections - Details and Comments Should verify end to end for details and comments"
+  },
+  {
+    "id": "bl-216",
+    "line": 216,
+    "status": "done",
+    "category": "Sections - File Upload",
+    "description": "Should verify end to end for file upload",
+    "text": "Sections - File Upload Should verify end to end for file upload"
+  },
+  {
+    "id": "bl-222",
+    "line": 222,
+    "status": "done",
+    "category": "Sections - Funding Information",
+    "description": "Should verify end to end for funding information",
+    "text": "Sections - Funding Information Should verify end to end for funding information"
+  },
+  {
+    "id": "bl-228",
+    "line": 228,
+    "status": "done",
+    "category": "Sections - Editor Preferences",
+    "description": "Should verify adding only non-preferred editors",
+    "text": "Sections - Editor Preferences Should verify adding only non-preferred editors"
+  },
+  {
+    "id": "bl-229",
+    "line": 229,
+    "status": "done",
+    "category": "Sections - Editor Preferences",
+    "description": "Should verify adding multiple preferred and non-preferred editors",
+    "text": "Sections - Editor Preferences Should verify adding multiple preferred and non-preferred editors"
+  },
+  {
+    "id": "bl-235",
+    "line": 235,
+    "status": "done",
+    "category": "Sections - Reviewer Suggestions",
+    "description": "Should verify adding multiple preferred reviewers",
+    "text": "Sections - Reviewer Suggestions Should verify adding multiple preferred reviewers"
+  },
+  {
+    "id": "bl-236",
+    "line": 236,
+    "status": "done",
+    "category": "Sections - Reviewer Suggestions",
+    "description": "Should verify adding multiple non-preferred reviewers",
+    "text": "Sections - Reviewer Suggestions Should verify adding multiple non-preferred reviewers"
+  },
+  {
+    "id": "bl-237",
+    "line": 237,
+    "status": "done",
+    "category": "Sections - Reviewer Suggestions",
+    "description": "Should verify preferred and non-preferred reviewers are saved to their correct sections",
+    "text": "Sections - Reviewer Suggestions Should verify preferred and non-preferred reviewers are saved to their correct sections"
+  },
+  {
+    "id": "bl-243",
+    "line": 243,
+    "status": "done",
+    "category": "Sections - Field Type Rendering",
+    "description": "All field types render correctly for ARTICLE manuscript type",
+    "text": "Sections - Field Type Rendering All field types render correctly for ARTICLE manuscript type"
+  },
+  {
+    "id": "bl-259",
+    "line": 259,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS ES",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS ES"
+  },
+  {
+    "id": "bl-260",
+    "line": 260,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS SE",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS SE"
+  },
+  {
+    "id": "bl-261",
+    "line": 261,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS AM",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS AM"
+  },
+  {
+    "id": "bl-262",
+    "line": 262,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS JA",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS JA"
+  },
+  {
+    "id": "bl-263",
+    "line": 263,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS JO",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS JO"
+  },
+  {
+    "id": "bl-264",
+    "line": 264,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS JF",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS JF"
+  },
+  {
+    "id": "bl-265",
+    "line": 265,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS OL",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS OL"
+  },
+  {
+    "id": "bl-266",
+    "line": 266,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Resubmissions Test",
+    "description": "Should verify successful ingestion for Resubmission test for ACS EA",
+    "text": "Sections - Field Type Rendering > Resubmissions Test Should verify successful ingestion for Resubmission test for ACS EA"
+  },
+  {
+    "id": "bl-274",
+    "line": 274,
+    "status": "done",
+    "category": "Sections - Field Type Rendering > Pre-checks",
+    "description": "Implement a self-healing health check for accounts 2 and 3 before running the tests",
+    "text": "Sections - Field Type Rendering > Pre-checks Implement a self-healing health check for accounts 2 and 3 before running the tests"
+  }
+]

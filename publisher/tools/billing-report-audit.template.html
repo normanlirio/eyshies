@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thieme Billing Report Audit (COL-434)</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f4f6f9; color: #1c2733; }
+  header { background: #14395f; color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .privacy { background: #e7f3ec; border: 1px solid #bfe0cb; color: #205c37; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; }
+  #drop { border: 2px dashed #8aa5c2; border-radius: 10px; background: #fff; padding: 40px 20px; text-align: center; cursor: pointer; transition: .15s; }
+  #drop.drag { border-color: #14395f; background: #eef4fb; }
+  #drop strong { color: #14395f; }
+  #drop small { display: block; color: #6b7a8d; margin-top: 6px; }
+  input[type=file] { display: none; }
+  .controls { margin: 16px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .controls label { font-size: 13px; }
+  button { background: #14395f; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.secondary { background: #fff; color: #14395f; border: 1px solid #14395f; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 12px 16px; min-width: 130px; }
+  .card .n { font-size: 24px; font-weight: 700; }
+  .card .l { font-size: 12px; color: #6b7a8d; }
+  .card.err .n { color: #b3261e; } .card.warn .n { color: #b06f00; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #e3e8ee; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f7; position: sticky; top: 0; }
+  tr.error td:first-child { border-left: 3px solid #b3261e; }
+  tr.warning td:first-child { border-left: 3px solid #b06f00; }
+  .sev-error { color: #b3261e; font-weight: 600; }
+  .sev-warning { color: #b06f00; font-weight: 600; }
+  .tablewrap { overflow-x: auto; border-radius: 8px; border: 1px solid #dde3ea; max-height: 60vh; overflow-y: auto; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  details { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 8px 14px; margin-top: 20px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .muted { color: #6b7a8d; font-size: 12px; }
+  #err { color: #b3261e; margin: 12px 0; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Thieme Billing Report Audit — COL-434</h1>
+  <p>Drop a Billing Report .xlsx to check it for data-integrity issues. No setup required.</p>
+</header>
+<main>
+  <div class="privacy">🔒 Runs entirely in your browser — the report is <strong>never uploaded</strong> anywhere. Works offline.</div>
+
+  <div id="drop">
+    <strong>Drop the Billing Report .xlsx here</strong>, or click to choose a file
+    <small>Reads the <code>billing</code> sheet · handles both export column formats automatically</small>
+  </div>
+  <input type="file" id="file" accept=".xlsx" />
+
+  <div class="controls" id="controls" style="display:none">
+    <span id="filename" class="muted"></span>
+    <label><input type="checkbox" id="currency" /> Include currency check (DND-418, off by default — can be noisy)</label>
+    <span style="flex:1"></span>
+    <label>Show: <select id="sevfilter"><option value="all">All issues</option><option value="error">Errors only</option><option value="warning">Warnings only</option></select></label>
+    <input type="text" id="search" placeholder="Filter rows…" style="padding:6px 8px;border:1px solid #cdd6e0;border-radius:6px" />
+    <button id="download" class="secondary">⬇ Download annotated Excel</button>
+  </div>
+
+  <div id="err"></div>
+  <div id="summary"></div>
+  <div id="results"></div>
+
+  <details>
+    <summary>What each rule checks</summary>
+    <div id="rules"></div>
+  </details>
+  <p class="muted" style="margin-top:16px">Mirrors the automated audit (src/utils/billingReportAudit.ts). Flagged rows are a review list — some are legitimate (e.g. manual invoice amendments); errors are the confirmed-shape issues.</p>
+</main>
+
+<script>/*__SHEETJS__*/</script>
+<script>/*__RULES__*/</script>
+<script>
+(function () {
+  var drop = document.getElementById('drop'), fileInput = document.getElementById('file');
+  var controls = document.getElementById('controls'), errEl = document.getElementById('err');
+  var summaryEl = document.getElementById('summary'), resultsEl = document.getElementById('results');
+  var currencyCb = document.getElementById('currency'), sevFilter = document.getElementById('sevfilter');
+  var searchEl = document.getElementById('search'), downloadBtn = document.getElementById('download');
+  var filenameEl = document.getElementById('filename'), rulesEl = document.getElementById('rules');
+  var state = { rows: null, result: null };
+
+  // Rules reference
+  rulesEl.innerHTML = '<table><thead><tr><th>Rule</th><th>Severity</th><th>Checks</th><th>Why</th></tr></thead><tbody>' +
+    BillingAudit.RULES.map(function (r) {
+      return '<tr><td>' + r.id + '</td><td class="sev-' + r.severity + '">' + r.severity + '</td><td>' + esc(r.checks) + '</td><td class="muted">' + esc(r.why) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+
+  drop.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function (e) { if (e.target.files[0]) handleFile(e.target.files[0]); });
+  ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  currencyCb.addEventListener('change', rerun);
+  sevFilter.addEventListener('change', render);
+  searchEl.addEventListener('input', render);
+  downloadBtn.addEventListener('click', downloadAnnotated);
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function handleFile(file) {
+    errEl.textContent = ''; filenameEl.textContent = file.name;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        var sheetName = wb.SheetNames.indexOf('billing') >= 0 ? 'billing' : wb.SheetNames[0];
+        state.rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: null, blankrows: false });
+        if (!state.rows.length) { errEl.textContent = 'The "' + sheetName + '" sheet has no rows.'; return; }
+        rerun();
+      } catch (ex) { errEl.textContent = 'Could not read this file: ' + ex.message; }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function rerun() {
+    if (!state.rows) return;
+    state.result = BillingAudit.runAudit(state.rows, { currencyCheck: currencyCb.checked });
+    controls.style.display = 'flex';
+    renderSummary(); render();
+  }
+
+  function renderSummary() {
+    var r = state.result;
+    var errs = 0, warns = 0;
+    r.results.forEach(function (row) { row.findings.forEach(function (f) { if (f.severity === 'error') errs++; else warns++; }); });
+    var byRuleHtml = Object.keys(r.byRule).sort(function (a, b) { return r.byRule[b] - r.byRule[a]; }).map(function (id) {
+      var meta = BillingAudit.RULES.filter(function (x) { return x.id === id; })[0];
+      var sev = meta ? meta.severity : 'error';
+      return '<tr class="' + sev + '"><td>' + id + '</td><td class="sev-' + sev + '">' + sev + '</td><td>' + (meta ? esc(meta.checks) : '') + '</td><td style="text-align:right">' + r.byRule[id] + '</td></tr>';
+    }).join('');
+    var metricsHtml = Object.keys(r.metrics).map(function (k) {
+      return '<tr><td colspan="3" class="muted">' + esc(k) + '</td><td style="text-align:right">' + r.metrics[k] + '</td></tr>';
+    }).join('');
+    summaryEl.innerHTML =
+      '<div class="cards">' +
+      card(r.totalRows, 'rows audited', '') +
+      card(r.rowsWithIssues, 'rows flagged', '') +
+      card(errs, 'error findings', 'err') +
+      card(warns, 'warning findings', 'warn') +
+      '</div>' +
+      '<h2>Summary by rule</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Severity</th><th>Check</th><th style="text-align:right">Count</th></tr></thead><tbody>' +
+      byRuleHtml + '<tr><td colspan="4" style="background:#eef2f7;font-weight:600">Context metrics</td></tr>' + metricsHtml +
+      '</tbody></table></div>';
+  }
+
+  function card(n, l, cls) { return '<div class="card ' + cls + '"><div class="n">' + n + '</div><div class="l">' + l + '</div></div>'; }
+
+  function render() {
+    if (!state.result) return;
+    var sev = sevFilter.value, q = searchEl.value.trim().toLowerCase();
+    var rows = [];
+    state.result.results.forEach(function (row) {
+      var findings = sev === 'all' ? row.findings : row.findings.filter(function (f) { return f.severity === sev; });
+      if (!findings.length) return;
+      var hay = (row.manuscriptId + ' ' + row.journal + ' ' + row.orderNumber + ' ' + row.invoiceNumber + ' ' + findings.map(function (f) { return f.rule + ' ' + f.message; }).join(' ')).toLowerCase();
+      if (q && hay.indexOf(q) < 0) return;
+      rows.push({ row: row, findings: findings });
+    });
+    var rowsHtml = rows.map(function (x) {
+      var top = x.findings.some(function (f) { return f.severity === 'error'; }) ? 'error' : 'warning';
+      return '<tr class="' + top + '">' +
+        '<td class="sev-' + top + '">' + top + '</td>' +
+        '<td>' + x.row.rowIndex + '</td>' +
+        '<td><strong>' + esc(x.row.manuscriptId) + '</strong></td>' +
+        '<td>' + esc(x.row.journal) + '</td>' +
+        '<td>' + esc(x.row.orderNumber) + '</td>' +
+        '<td>' + esc(x.row.invoiceNumber) + '</td>' +
+        '<td>' + esc(x.row.paymentStatus) + '</td>' +
+        '<td>' + x.findings.map(function (f) { return '<span class="sev-' + f.severity + '">' + f.rule + '</span>'; }).join(', ') + '</td>' +
+        '<td>' + x.findings.map(function (f) { return esc(f.message); }).join('<br>') + '</td>' +
+        '</tr>';
+    }).join('');
+    resultsEl.innerHTML = '<h2>Discrepancies (' + rows.length + ')</h2><div class="tablewrap"><table><thead><tr>' +
+      '<th>Severity</th><th>Row</th><th>Manuscript ID</th><th>Journal</th><th>Order No</th><th>Invoice No</th><th>Payment Status</th><th>Rules</th><th>Details</th>' +
+      '</tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="9" class="muted">No rows match the current filter.</td></tr>') + '</tbody></table></div>';
+  }
+
+  function downloadAnnotated() {
+    if (!state.rows || !state.result) return;
+    var byRow = {}; state.result.results.forEach(function (r) { byRow[r.rowIndex] = r; });
+    var sevOf = function (res) { return res.findings.some(function (f) { return f.severity === 'error'; }) ? 'error' : 'warning'; };
+    // Summary
+    var summary = Object.keys(state.result.byRule).map(function (id) {
+      var meta = BillingAudit.RULES.filter(function (x) { return x.id === id; })[0];
+      return { Rule: id, Severity: meta ? meta.severity : '', Check: meta ? meta.checks : '', 'Rows flagged': state.result.byRule[id] };
+    });
+    Object.keys(state.result.metrics).forEach(function (k) { summary.push({ Rule: '—', Severity: '', Check: k, 'Rows flagged': state.result.metrics[k] }); });
+    summary.push({ Rule: '—', Severity: '', Check: 'Rows with ≥1 issue', 'Rows flagged': state.result.rowsWithIssues });
+    summary.push({ Rule: '—', Severity: '', Check: 'Total rows audited', 'Rows flagged': state.result.totalRows });
+    // Discrepancies (Severity first so you can filter error vs warning) + annotated full report
+    var disc = state.result.results.map(function (r) {
+      return { Severity: sevOf(r), Row: r.rowIndex, 'Manuscript ID': r.manuscriptId, Journal: r.journal, 'Order Number': r.orderNumber,
+        'Invoice Number': r.invoiceNumber, 'Payment Status': r.paymentStatus,
+        'Rules Failed': r.findings.map(function (f) { return f.rule; }).join(', '),
+        Details: r.findings.map(function (f) { return f.message; }).join(' | ') };
+    });
+    var annotated = state.rows.map(function (row, i) {
+      var res = byRow[i + 1];
+      var out = { 'Audit Issue?': res ? 'YES' : '', 'Audit Severity': res ? sevOf(res) : '',
+        'Audit Rules': res ? res.findings.map(function (f) { return f.rule; }).join(', ') : '',
+        'Audit Details': res ? res.findings.map(function (f) { return f.message; }).join(' | ') : '' };
+      for (var k in row) out[k] = row[k];
+      return out;
+    });
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summary), 'Summary');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(disc.length ? disc : [{ Note: 'No issues found' }]), 'Discrepancies');
+    var ws = XLSX.utils.json_to_sheet(annotated);
+    if (ws['!ref']) ws['!autofilter'] = { ref: ws['!ref'] };
+    XLSX.utils.book_append_sheet(wb, ws, 'Report + Findings');
+    XLSX.writeFile(wb, 'billing-report-audit.xlsx');
+  }
+})();
+</script>
+</body>
+</html>

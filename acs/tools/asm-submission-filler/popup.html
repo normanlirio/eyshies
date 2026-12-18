@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px/1.5 system-ui, sans-serif; width: 260px; margin: 0; padding: 14px; color: #0f172a; }
+      h1 { font-size: 14px; margin: 0 0 10px; }
+      label { display: block; font-weight: 600; margin: 10px 0 4px; }
+      select { width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; }
+      .steps { display: grid; gap: 4px; margin-top: 4px; font-weight: 400; }
+      .steps label { font-weight: 400; margin: 0; display: flex; gap: 6px; align-items: center; }
+      button { width: 100%; margin-top: 14px; padding: 9px; border: 0; border-radius: 8px;
+               background: #0284c7; color: #fff; font-weight: 700; cursor: pointer; }
+      button:disabled { background: #94a3b8; cursor: not-allowed; }
+      #status { margin-top: 10px; font-size: 12px; color: #475569; min-height: 16px; }
+      input[type="file"] { width: 100%; font-size: 11px; margin-top: 4px; }
+      .hint { font-weight: 400; font-size: 11px; color: #64748b; margin: 0 0 6px; }
+      .filerow { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+      .current { font-weight: 400; font-size: 12px; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .current .tag { color: #64748b; }
+      .link { width: auto; margin: 0; padding: 0; background: none; color: #0284c7;
+              font-weight: 600; font-size: 11px; cursor: pointer; }
+      .link:disabled { color: #cbd5e1; cursor: default; }
+    </style>
+  </head>
+  <body>
+    <h1>ASM Submission Filler</h1>
+    <label for="journal">Journal profile</label>
+    <select id="journal"></select>
+
+    <label>Steps</label>
+    <div class="steps" id="steps"></div>
+
+    <label>Manuscript file</label>
+    <div class="filerow">
+      <span class="current" id="manuscriptName"></span>
+      <button type="button" class="link" id="manuscriptReset">reset</button>
+    </div>
+    <input type="file" id="manuscriptFile" />
+
+    <label>Cover letter</label>
+    <div class="filerow">
+      <span class="current" id="coverLetterName"></span>
+      <button type="button" class="link" id="coverLetterReset">reset</button>
+    </div>
+    <input type="file" id="coverLetterFile" />
+
+    <button id="fill">Fill submission form</button>
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

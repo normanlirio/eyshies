@@ -1,0 +1,34 @@
+# ── Shared ────────────────────────────────────────────────────────────────────
+node_modules
+.env
+__pycache__/
+*.pyc
+.bolt
+.claude
+.playwright-cli
+results.json
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+test-logs/
+network-captures/
+.DS_Store
+.playwright-mcp
+.playwright-mcp/
+
+# ── Publisher (publisher/) ────────────────────────────────────────────────────
+.auth
+publisher/src/data/downloadedFiles/
+publisher/src/data/generated/
+publisher/src/data/files/
+publisher/output/
+publisher/recon-output/
+# Generated, minified single-file audit tool (rebuild with: node tools/build-billing-html.cjs).
+# The source lives in tools/ (template + billingAuditRules.js + build script); the built
+# file is a shareable artifact, not tracked (and it trips editor linters on the inlined lib).
+publisher/tools/billing-report-audit.html
+# Audit output can also land at the repo root when a run's cwd is the repo root
+# (e.g. the VS Code Playwright extension) instead of publisher/.
+/output/
+
